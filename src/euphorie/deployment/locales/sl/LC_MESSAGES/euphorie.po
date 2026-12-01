@@ -2766,23 +2766,20 @@ msgstr "Oprostite, prišlo je do nepričakovane napake."
 msgid "expl_error_notfound"
 msgstr "Stran, ki ste jo zahtevali, ni bilo mogoče najti."
 
-#. Default: "In order to tailor the risk assessment to your organisation you
-#. may be asked to:"
+#. Default: "To tailor the risk assessment to your organisation"
 #: euphorie/client/browser/templates/profile.pt:24
 msgid "expl_profile"
-msgstr "Da bi prilagodili oceno tveganja svoji organizaciji, boste morda pozvani, da:"
+msgstr "Da bi oceno tveganja prilagodili svoji organizaciji"
 
-#. Default: "select or skip situation(s) relevant or not to your business
-#. activity and tick the box(es) if appropriate"
+#. Default: "select the situations relevant to your business activity"
 #: euphorie/client/browser/templates/profile.pt:29
 msgid "expl_profile_bullet1"
-msgstr "izberite ali preskočite situacije, bistvene ali ne za vašo poslovno dejavnost in označite polje/a, če je smiselno"
+msgstr "Izberite situacije, ki so pomembne za vašo poslovno dejavnost"
 
-#. Default: "list multiple business units, or branches, or stores, etc. These
-#. related risks will be repeated for each name you have entered."
+#. Default: "list multiple business units, or branches or stores, etc. The risk identification and evaluation step will be repeated for each unit you have entered."
 #: euphorie/client/browser/templates/profile.pt:32
 msgid "expl_profile_bullet2"
-msgstr "prikaži več poslovnih enot, panog, trgovin itd. Ta povezana tveganja se bodo ponovila pri vsakem vnesenem imenu."
+msgstr "Navedite več poslovnih enot, podružnic, trgovin itd. Korak identifikacije in ocenjevanja tveganj se ponovi za vsako vneseno enoto."
 
 #. Default: "This OiRA tool has changed since you last accessed it. Before you
 #. can continue, you need to update to these changes."
