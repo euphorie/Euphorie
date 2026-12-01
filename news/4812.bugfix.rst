@@ -1,4 +1,0 @@
-FR translation change in preparation phase
-
-Changed translations for profile question explanations as requested by Olivier
-for FR and Lia for EN. The other languages have been updated with AI.
