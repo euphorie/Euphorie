@@ -2606,23 +2606,20 @@ msgstr "Съжаляваме, но възникна непредвидена г�
 msgid "expl_error_notfound"
 msgstr "Страницата, за която направихте заявка, не можа да бъде открита."
 
-#. Default: "In order to tailor the risk assessment to your organisation you
-#. may be asked to:"
+#. Default: "To tailor the risk assessment to your organisation"
 #: euphorie/client/browser/templates/profile.pt:24
 msgid "expl_profile"
-msgstr "За да се адаптира оценката на риска към Вашата организация, от Вас може да бъде поискано да:"
+msgstr "За да адаптирате оценката на риска към Вашата организация"
 
-#. Default: "select or skip situation(s) relevant or not to your business
-#. activity and tick the box(es) if appropriate"
+#. Default: "select the situations relevant to your business activity"
 #: euphorie/client/browser/templates/profile.pt:29
 msgid "expl_profile_bullet1"
-msgstr "изберете или пропуснете ситуация(и), имащи или нямащи отношение към Вашата бизнес дейност и отметнете кутийката(ите), ако е уместно"
+msgstr "Изберете ситуациите, които са от значение за Вашата стопанска дейност"
 
-#. Default: "list multiple business units, or branches, or stores, etc. These
-#. related risks will be repeated for each name you have entered."
+#. Default: "list multiple business units, or branches or stores, etc. The risk identification and evaluation step will be repeated for each unit you have entered."
 #: euphorie/client/browser/templates/profile.pt:32
 msgid "expl_profile_bullet2"
-msgstr "избройте множество бизнес звена, или клонове, или магазини, и т.н. Тези свързани рискове ще бъдат повторени за всяко име, което сте въвели."
+msgstr "Посочете няколко бизнес звена, клона, магазина и т.н. Етапът на определяне и оценяване на рисковете ще се повтори за всяко въведено от Вас звено."
 
 #. Default: "This OiRA tool has changed since you last accessed it. Before you
 #. can continue, you need to update to these changes."

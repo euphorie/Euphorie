@@ -2547,23 +2547,20 @@ msgstr ""
 msgid "expl_error_notfound"
 msgstr ""
 
-#. Default: "In order to tailor the risk assessment to your organisation you
-#. may be asked to:"
+#. Default: "To tailor the risk assessment to your organisation"
 #: euphorie/client/browser/templates/profile.pt:24
 msgid "expl_profile"
-msgstr ""
+msgstr "Aby dostosować ocenę ryzyka do swojej organizacji"
 
-#. Default: "select or skip situation(s) relevant or not to your business
-#. activity and tick the box(es) if appropriate"
+#. Default: "select the situations relevant to your business activity"
 #: euphorie/client/browser/templates/profile.pt:29
 msgid "expl_profile_bullet1"
-msgstr ""
+msgstr "Wybierz sytuacje istotne dla prowadzonej przez Ciebie działalności"
 
-#. Default: "list multiple business units, or branches, or stores, etc. These
-#. related risks will be repeated for each name you have entered."
+#. Default: "list multiple business units, or branches or stores, etc. The risk identification and evaluation step will be repeated for each unit you have entered."
 #: euphorie/client/browser/templates/profile.pt:32
 msgid "expl_profile_bullet2"
-msgstr ""
+msgstr "Wymień kilka jednostek biznesowych, oddziałów, sklepów itp. Etap identyfikacji i oceny ryzyka zostanie powtórzony dla każdej wprowadzonej jednostki."
 
 #. Default: "This OiRA tool has changed since you last accessed it. Before you
 #. can continue, you need to update to these changes."
