@@ -1,7 +1,7 @@
 from setuptools import find_packages
 from setuptools import setup
 
-version = "21.1.1+dsetool.0.dev0"
+version = "21.1.1+dsetool.0"
 
 setup(
     name="Euphorie",
