@@ -2759,23 +2759,20 @@ msgstr "Atsiprašome, tačiau įvyko nenumatyta klaida."
 msgid "expl_error_notfound"
 msgstr "Puslapio, kurio ieškote, rasti nepavyko."
 
-#. Default: "In order to tailor the risk assessment to your organisation you
-#. may be asked to:"
+#. Default: "To tailor the risk assessment to your organisation"
 #: euphorie/client/browser/templates/profile.pt:24
 msgid "expl_profile"
-msgstr "Norėdami pritaikyti rizikos vertinimo procedūrą pagal savo organizaciją, galite būti paprašyti:"
+msgstr "Norėdami pritaikyti rizikos vertinimo procedūrą savo organizacijai"
 
-#. Default: "select or skip situation(s) relevant or not to your business
-#. activity and tick the box(es) if appropriate"
+#. Default: "select the situations relevant to your business activity"
 #: euphorie/client/browser/templates/profile.pt:29
 msgid "expl_profile_bullet1"
-msgstr "pasirinkti arba praleisti situacijas, kurios yra susijusios ar nesusijusios su jūsų vykdoma veikla bei pažymėti reikiamus laukelius"
+msgstr "Pasirinkite situacijas, susijusias su jūsų vykdoma veikla"
 
-#. Default: "list multiple business units, or branches, or stores, etc. These
-#. related risks will be repeated for each name you have entered."
+#. Default: "list multiple business units, or branches or stores, etc. The risk identification and evaluation step will be repeated for each unit you have entered."
 #: euphorie/client/browser/templates/profile.pt:32
 msgid "expl_profile_bullet2"
-msgstr "nurodyti padalinius, filialus, parduotuves ar kt. Susijusios rizikos bus kartojamos kiekvienam įvestam pavadinimui."
+msgstr "Nurodykite kelis padalinius, filialus, parduotuves ar kt. Rizikos nustatymo ir vertinimo etapas bus pakartotas kiekvienam jūsų nurodytam padaliniui."
 
 #. Default: "This OiRA tool has changed since you last accessed it. Before you
 #. can continue, you need to update to these changes."

@@ -8,8 +8,23 @@ Changelog
 
 .. towncrier release notes start
 
-21.1.1a0+dsetool.0 (2026-11-25)
--------------------------------
+21.1.1+dsetool.0 (2026-11-25)
+-----------------------------
+
+21.1.1 (2026-12-01)
+-------------------
+
+Bug fixes:
+
+
+- FR translation change in preparation phase
+
+  Changed translations for profile question explanations as requested by Olivier
+  for FR and Lia for EN. The other languages have been updated with AI. (`Issue #4812 <https://github.com/syslabcom/scrum/issues/4812>`_)
+
+
+21.1.0 (2026-11-25)
+-------------------
 
 New features:
 

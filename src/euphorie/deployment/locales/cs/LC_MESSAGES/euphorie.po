@@ -2501,20 +2501,20 @@ msgstr "Bohužel došlo k nepředvídatelné chybě."
 msgid "expl_error_notfound"
 msgstr "Stranu, kterou jste požadoval/a, nelze najít."
 
-#. Default: "In order to tailor the risk assessment to your organisation you may be asked to:"
+#. Default: "To tailor the risk assessment to your organisation"
 #: euphorie/client/browser/templates/profile.pt:24
 msgid "expl_profile"
-msgstr "Aby bylo možno přizpůsobit vyhodnocení rizik vaší organizaci, můžete být požádán/a o:"
+msgstr "Chcete-li přizpůsobit vyhodnocení rizik vaší organizaci"
 
-#. Default: "select or skip situation(s) relevant or not to your business activity and tick the box(es) if appropriate"
+#. Default: "select the situations relevant to your business activity"
 #: euphorie/client/browser/templates/profile.pt:29
 msgid "expl_profile_bullet1"
-msgstr "zvolte nebo přeskočte situaci/situace, které souvisejí či nikoliv s vaší obchodní činností, a zatrhněte příslušné/á políčko/a"
+msgstr "Vyberte situace, které se týkají vaší podnikatelské činnosti"
 
-#. Default: "list multiple business units, or branches, or stores, etc. These related risks will be repeated for each name you have entered."
+#. Default: "list multiple business units, or branches or stores, etc. The risk identification and evaluation step will be repeated for each unit you have entered."
 #: euphorie/client/browser/templates/profile.pt:32
 msgid "expl_profile_bullet2"
-msgstr "uvést kolektivní obchodní jednotky, pobočky nebo obchody atd. Tato související rizika se budou opakovat pro každé jméno, které zadáte."
+msgstr "Uveďte více obchodních jednotek, poboček, prodejen apod. Krok vyhledání a hodnocení rizik se zopakuje pro každou zadanou jednotku."
 
 #. Default: "This OiRA tool has changed since you last accessed it. Before you can continue, you need to update to these changes."
 #: euphorie/client/browser/templates/updated.pt:24

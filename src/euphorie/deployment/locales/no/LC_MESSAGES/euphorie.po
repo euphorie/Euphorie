@@ -3135,32 +3135,23 @@ msgstr "Beklager, men en uforutsett feil har oppstått."
 msgid "expl_error_notfound"
 msgstr "Siden du ba om kunne ikke finnes."
 
-#. Default: "In order to tailor the risk assessment to your organisation you
-#. may be asked to:"
+#. Default: "To tailor the risk assessment to your organisation"
 #. AI-generated
 #: euphorie/client/browser/templates/profile.pt:24
 msgid "expl_profile"
-msgstr ""
-"For å skreddersy risikovurderingen til din organisasjon du\n"
-"kan bli bedt om å:"
+msgstr "For å tilpasse risikovurderingen til organisasjonen din"
 
-#. Default: "select or skip situation(s) relevant or not to your business
-#. activity and tick the box(es) if appropriate"
+#. Default: "select the situations relevant to your business activity"
 #. AI-generated
 #: euphorie/client/browser/templates/profile.pt:29
 msgid "expl_profile_bullet1"
-msgstr ""
-"velg eller hopp over situasjon(er) relevant eller ikke til din virksomhet\n"
-"aktivitet og kryss av i boksen(e) om nødvendig"
+msgstr "Velg de situasjonene som er relevante for virksomheten din"
 
-#. Default: "list multiple business units, or branches, or stores, etc. These
-#. related risks will be repeated for each name you have entered."
+#. Default: "list multiple business units, or branches or stores, etc. The risk identification and evaluation step will be repeated for each unit you have entered."
 #. AI-generated
 #: euphorie/client/browser/templates/profile.pt:32
 msgid "expl_profile_bullet2"
-msgstr ""
-"liste flere forretningsenheter, eller avdelinger, eller butikker, osv. Disse\n"
-"relaterte risikoer vil bli gjentatt for hvert navn du har skrevet inn."
+msgstr "Oppgi flere forretningsenheter, avdelinger, butikker osv. Trinnet for å identifisere og evaluere risikoer gjentas for hver enhet du har lagt inn."
 
 #. Default: "This OiRA tool has changed since you last accessed it. Before you
 #. can continue, you need to update to these changes."

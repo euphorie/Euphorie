@@ -2494,20 +2494,20 @@ msgstr "Jiddispjaċina, iżda seħħ żball mhux mistenni."
 msgid "expl_error_notfound"
 msgstr "Il-paġna li tlabt ma tistax tinstab."
 
-#. Default: "In order to tailor the risk assessment to your organisation you may be asked to:"
+#. Default: "To tailor the risk assessment to your organisation"
 #: euphorie/client/browser/templates/profile.pt:24
 msgid "expl_profile"
-msgstr "Sabiex tadatta l-valutazzjoni tar-riskji għall-organizzazzjoni tiegħek tista' tintalab:"
+msgstr "Biex tadatta l-valutazzjoni tar-riskji għall-organizzazzjoni tiegħek"
 
-#. Default: "select or skip situation(s) relevant or not to your business activity and tick the box(es) if appropriate"
+#. Default: "select the situations relevant to your business activity"
 #: euphorie/client/browser/templates/profile.pt:29
 msgid "expl_profile_bullet1"
-msgstr "agħżel jew aqbeż sitwazzjoni(jiet) rilevanti/mhux rilevanti għall-attività kummerċjali tegħek u mmarka l-kaxxa/kaxxi skont kif xieraq"
+msgstr "Agħżel is-sitwazzjonijiet rilevanti għall-attività kummerċjali tiegħek"
 
-#. Default: "list multiple business units, or branches, or stores, etc. These related risks will be repeated for each name you have entered."
+#. Default: "list multiple business units, or branches or stores, etc. The risk identification and evaluation step will be repeated for each unit you have entered."
 #: euphorie/client/browser/templates/profile.pt:32
 msgid "expl_profile_bullet2"
-msgstr "elenka unitajiet kummerċjali, fergħat, ħwienet eċċ. multipli. Dawn ir-riskji relatati jiġu ripetuti għal kull isem li daħħalt."
+msgstr "Elenka diversi unitajiet kummerċjali, fergħat, ħwienet, eċċ. Il-pass tal-identifikazzjoni u l-valutazzjoni tar-riskji se jiġi ripetut għal kull unità li daħħalt."
 
 #. Default: "This OiRA tool has changed since you last accessed it. Before you can continue, you need to update to these changes."
 #: euphorie/client/browser/templates/updated.pt:24
