@@ -214,13 +214,7 @@ class SurveyImporter:
         self.conditions = []
 
     def ImportRecommendation(self, node, option):
-        """
-        Create a new :obj:`euphorie.content.recommendation` object for a
-        :obj:`euphorie.content.module` given the details for a Recommendation as an XML
-        node.
-
-        :returns: :obj:`euphorie.content.recommendation`.
-        """
+        """Import a recommendation under its option."""
         recommendation = createContentInContainer(
             option, "euphorie.recommendation", title=str(node.title)
         )
@@ -231,13 +225,7 @@ class SurveyImporter:
         recommendation.text = el_unicode(node, "text_html")
 
     def ImportOption(self, node, choice):
-        """
-        Create a new :obj:`euphorie.content.option` object for a
-        :obj:`euphorie.content.module` given the details for a Option as an XML
-        node.
-
-        :returns: :obj:`euphorie.content.option`.
-        """
+        """Import an option and its recommendations under a choice."""
         option = createContentInContainer(
             choice, "euphorie.option", title=str(node.title)
         )
@@ -250,13 +238,7 @@ class SurveyImporter:
             self.ImportRecommendation(child, option)
 
     def ImportChoice(self, node, module):
-        """
-        Create a new :obj:`euphorie.content.choice` object for a
-        :obj:`euphorie.content.module` given the details for a Choice as an XML
-        node.
-
-        :returns: :obj:`euphorie.content.choice`.
-        """
+        """Import a choice and its options under a module or profile question."""
         choice = createContentInContainer(
             module, "euphorie.choice", title=str(node.title)
         )

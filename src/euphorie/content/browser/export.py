@@ -17,11 +17,8 @@ from euphorie.content.behaviors.toolcategory import IToolCategory
 from euphorie.content.browser.upload import COMMA_REPLACEMENT
 from euphorie.content.browser.upload import NSMAP
 from euphorie.content.browser.upload import ProfileQuestionLocationFields
-from euphorie.content.choice import IChoice
 from euphorie.content.module import IModule
-from euphorie.content.option import IOption
 from euphorie.content.profilequestion import IProfileQuestion
-from euphorie.content.recommendation import IRecommendation
 from euphorie.content.risk import IKinneyEvaluation
 from euphorie.content.risk import IRisk
 from euphorie.content.solution import ISolution
@@ -431,7 +428,7 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
                 self.exportModule(node, child)
             elif IRisk.providedBy(child):
                 self.exportRisk(node, child)
-            elif IChoice.providedBy(child):
+            elif getattr(child, "portal_type", None) == "euphorie.choice":
                 self.exportChoice(node, child)
         return node
 
@@ -469,7 +466,7 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
                 self.exportModule(node, child)
             elif IRisk.providedBy(child):
                 self.exportRisk(node, child)
-            elif IChoice.providedBy(child):
+            elif getattr(child, "portal_type", None) == "euphorie.choice":
                 self.exportChoice(node, child)
         return node
 
@@ -583,8 +580,7 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
         return node
 
     def exportChoice(self, parent, choice):
-        """:returns: An XML node with the details of an
-        :obj:`euphorie.content.choice`."""
+        """Append a choice element to the export."""
         node = etree.SubElement(parent, "choice")
         if getattr(choice, "external_id", None):
             node.attrib["external-id"] = choice.external_id
@@ -597,12 +593,11 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
         )
         etree.SubElement(node, "condition").text = choice.get_client_condition()
         for child in choice.values():
-            if IOption.providedBy(child):
+            if getattr(child, "portal_type", None) == "euphorie.option":
                 self.exportOption(node, child)
 
     def exportOption(self, parent, option):
-        """:returns: An XML node with the details of an
-        :obj:`euphorie.content.option`."""
+        """Append an option element to the export."""
         node = etree.SubElement(parent, "option")
         if getattr(option, "external_id", None):
             node.attrib["external-id"] = option.external_id
@@ -612,12 +607,11 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
             option.getPhysicalPath()[-3:]
         )
         for child in option.values():
-            if IRecommendation.providedBy(child):
+            if getattr(child, "portal_type", None) == "euphorie.recommendation":
                 self.exportRecommendation(node, child)
 
     def exportRecommendation(self, parent, recommendation):
-        """:returns: An XML node with the details of an
-        :obj:`euphorie.content.recommendation`."""
+        """Append a recommendation element to the export."""
         node = etree.SubElement(parent, "recommendation")
         if getattr(recommendation, "external_id", None):
             node.attrib["external-id"] = recommendation.external_id
