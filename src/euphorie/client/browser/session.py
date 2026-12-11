@@ -8,10 +8,8 @@ from euphorie.client import utils
 from euphorie.client.adapters.json import SAJsonEncoder
 from euphorie.client.model import ACTION_PLAN_FILTER
 from euphorie.client.model import ActionPlan
-from euphorie.client.model import Choice
 from euphorie.client.model import get_current_account
 from euphorie.client.model import Module
-from euphorie.client.model import Option
 from euphorie.client.model import Risk
 from euphorie.client.model import RISK_PRESENT_OR_TOP5_FILTER
 from euphorie.client.model import SessionRedirect
@@ -762,18 +760,22 @@ class CloneSession(SessionMixin, BrowserView):
                     old_module.parent_id
                 ].id
 
-        old_choices = sql_session.query(Choice).filter(
-            SurveyTreeItem.session == old_session
-        )
-        for old_choice in old_choices:
-            new_choice = sql_clone(
-                old_choice, skip=risk_module_skipped_attributes, session=sql_session
+        choice_mapper = SurveyTreeItem.__mapper__.polymorphic_map.get("choice")
+        if choice_mapper is not None:
+            old_choices = sql_session.query(choice_mapper.class_).filter(
+                SurveyTreeItem.session == old_session
             )
-            if old_choice.parent_id is not None:
-                new_choice.parent_id = module_mapping[old_choice.parent_id].id
-            new_choice.session = new_session
-            for old_option in old_choice.options:
-                new_choice.options.append(Option(zodb_path=old_option.zodb_path))
+            for old_choice in old_choices:
+                new_choice = sql_clone(
+                    old_choice, skip=risk_module_skipped_attributes, session=sql_session
+                )
+                if old_choice.parent_id is not None:
+                    new_choice.parent_id = module_mapping[old_choice.parent_id].id
+                new_choice.session = new_session
+                for old_option in old_choice.options:
+                    new_choice.options.append(
+                        type(old_option)(zodb_path=old_option.zodb_path)
+                    )
 
         old_risks = sql_session.query(Risk).filter(
             SurveyTreeItem.session == old_session

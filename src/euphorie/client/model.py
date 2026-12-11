@@ -147,7 +147,7 @@ class SurveyTreeItem(BaseObject):
         index=True,
     )
     type = schema.Column(
-        Enum(["risk", "choice", "module"]),
+        Enum(["risk", "module"]),
         nullable=False,
         index=True,
     )
@@ -1088,26 +1088,27 @@ class SurveySession(BaseObject):
         }
         session.execute(text(statement))
 
-        # Copy over answered options for choice items
-        statement = """\
-        INSERT INTO option (choice_id, zodb_path)
-            SELECT choice.id, old_option.zodb_path
-            FROM tree AS old_tree,
-                 choice AS old_choice,
-                 option AS old_option,
-                 tree,
-                 choice
-            WHERE tree.session_id = %(new_sessionid)d AND
-                  tree.id = choice.id AND
-                  tree.zodb_path = old_tree.zodb_path AND
-                  old_tree.session_id = %(old_sessionid)d AND
-                  old_tree.id = old_choice.id AND
-                  old_option.choice_id = old_choice.id;
-                """ % {
-            "old_sessionid": other.id,
-            "new_sessionid": self.id,
-        }
-        session.execute(text(statement))
+        if "choice" in SurveyTreeItem.__mapper__.polymorphic_map:
+            # Copy over answered options for choice items
+            statement = """\
+            INSERT INTO option (choice_id, zodb_path)
+                SELECT choice.id, old_option.zodb_path
+                FROM tree AS old_tree,
+                     choice AS old_choice,
+                     option AS old_option,
+                     tree,
+                     choice
+                WHERE tree.session_id = %(new_sessionid)d AND
+                      tree.id = choice.id AND
+                      tree.zodb_path = old_tree.zodb_path AND
+                      old_tree.session_id = %(old_sessionid)d AND
+                      old_tree.id = old_choice.id AND
+                      old_option.choice_id = old_choice.id;
+                    """ % {
+                "old_sessionid": other.id,
+                "new_sessionid": self.id,
+            }
+            session.execute(text(statement))
 
         # Copy over previous session metadata. Specifically, we don't want to
         # create a new modification timestamp, just because the underlying
@@ -1325,28 +1326,20 @@ class SurveySession(BaseObject):
         total_risks_query = Session.query(Risk).filter(
             Risk.parent_id.in_(good_module_ids)
         )
-        total_choices_query = (
-            Session.query(Choice)
-            .filter(Choice.parent_id.in_(good_module_ids))
-            .filter(Choice.condition == None)  # noqa: E711
-        )
-        total = total_risks_query.count() + total_choices_query.count()
-
+        total = total_risks_query.count()
+        answered = total_risks_query.filter(Risk.identification.is_not(None)).count()
+        choice_mapper = SurveyTreeItem.__mapper__.polymorphic_map.get("choice")
+        if choice_mapper is not None:
+            choice = choice_mapper.class_
+            choices = Session.query(choice).filter(
+                choice.parent_id.in_(good_module_ids), choice.condition.is_(None)
+            )
+            total += choices.count()
+            answered += choices.filter(
+                sql.or_(choice.postponed.is_(True), choice.options.any())
+            ).count()
         if not total:
             return 0
-
-        answered_risks = float(
-            total_risks_query.filter(Risk.identification != None).count()  # noqa: E711
-        )
-        answered_choices = float(
-            total_choices_query.filter(
-                sql.or_(
-                    Choice.postponed == True,  # noqa: E711 E712
-                    Choice.options.any(),
-                )
-            ).count()
-        )
-        answered = answered_risks + answered_choices
 
         completion_percentage = int(round(answered / total * 100.0))
         return completion_percentage
@@ -1527,77 +1520,6 @@ class Risk(SurveyTreeItem):
         return self.measures_of_type("in_place_custom")
 
 
-class Choice(SurveyTreeItem):
-    """User choice."""
-
-    __tablename__ = "choice"
-    __mapper_args__ = dict(polymorphic_identity="choice")
-
-    id = schema.Column(
-        "id",
-        types.Integer(),
-        schema.ForeignKey(SurveyTreeItem.id, onupdate="CASCADE", ondelete="CASCADE"),
-        primary_key=True,
-    )
-    condition = schema.Column(types.String(512), nullable=True)
-
-    @property
-    def is_visible(self):
-        if not self.condition:
-            return True
-        options = self.condition.split("|")
-        if (
-            Session.query(Option)
-            .join(Choice)
-            .filter(Choice.session_id == self.session_id)
-            .filter(Option.zodb_path.in_(options))
-            .count()
-            <= 0
-        ):
-            return False
-        return True
-
-    def set_options_by_zodb_path(self, paths):
-        current = [option.zodb_path for option in self.options]
-        changed = False
-        for option in self.options[:]:
-            if option.zodb_path not in paths:
-                self.options.remove(option)
-                Session.delete(option)
-                changed = True
-        for path in paths:
-            if path not in current:
-                option = Option(choice=self, zodb_path=path)
-                Session.add(option)
-                self.options.append(option)
-                changed = True
-        return changed
-
-
-class Option(BaseObject):
-    """An option that was selected for a particular choice."""
-
-    __tablename__ = "option"
-
-    id = schema.Column(types.Integer(), primary_key=True, autoincrement=True)
-    choice_id = schema.Column(
-        types.Integer(),
-        schema.ForeignKey("choice.id", onupdate="CASCADE", ondelete="CASCADE"),
-        nullable=False,
-        index=True,
-    )
-    zodb_path = schema.Column(types.String(512), nullable=False)
-
-
-Choice.options = orm.relationship(
-    "Option",
-    back_populates="choice",
-    cascade="all, delete",
-    passive_deletes=True,
-)
-Option.choice = orm.relationship("Choice", back_populates="options")
-
-
 class ActionPlan(BaseObject):
     """Action plans for a known risk."""
 
@@ -1768,8 +1690,6 @@ if not _instrumented:
         SessionRedirect,
         Module,
         Risk,
-        Choice,
-        Option,
         ActionPlan,
         Group,
         Account,
@@ -2208,8 +2128,6 @@ __all__ = [
     "SurveySession",
     "Module",
     "Risk",
-    "Choice",
-    "Option",
     "ActionPlan",
     "SKIPPED_PARENTS",
     "skipped_parents_filter",

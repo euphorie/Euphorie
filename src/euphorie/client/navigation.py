@@ -32,16 +32,14 @@ def check_condition(query, dbsession):
     """Find first item in query result that has a fulfilled condition
     (or no condition)"""
     for candidate in query:
-        if not isinstance(candidate, model.Choice) or not candidate.condition:
+        if candidate.type != "choice" or not candidate.condition:
             return candidate
-        # If there is a condition, only return the candidate if the referenced Option
-        # has been picked in this session
+        choice = type(candidate)
         if (
-            Session.query(model.Option)
-            .join(model.Choice, model.Option.choice_id == model.Choice.id)
-            .filter(model.Option.zodb_path == candidate.condition)
-            .filter(model.Choice.session == dbsession)
-            .count()
+            Session.query(choice.id)
+            .filter(choice.session == dbsession)
+            .filter(choice.options.any(zodb_path=candidate.condition))
+            .first()
         ):
             return candidate
     return None
@@ -168,7 +166,7 @@ class TreeDataCreator(BrowserView):
                     cls.append(key)
 
             if obj.postponed:
-                if isinstance(obj, model.Choice):
+                if obj.type == "choice":
                     cls.append("answered")
                 else:
                     cls.append("postponed")
@@ -180,7 +178,7 @@ class TreeDataCreator(BrowserView):
                         cls.append("risk")
                     if obj.scaled_answer:
                         info["scaled_answer"] = obj.scaled_answer
-                if isinstance(obj, model.Choice):
+                if obj.type == "choice":
                     if obj.options:
                         cls.append("answered")
 
@@ -254,7 +252,7 @@ class TreeDataCreator(BrowserView):
                 types = {c["type"] for c in me["children"]}
                 me["leaf_module"] = "risk" in types or "choice" in types
 
-        elif isinstance(element, (model.Risk, model.Choice)):
+        elif element.type in ("risk", "choice"):
             # For a risk we also want to include all siblings of its module parent
             parent = parents.pop()
             siblings = []

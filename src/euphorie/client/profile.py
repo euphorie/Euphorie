@@ -87,7 +87,8 @@ def AddToTree(
         if node.risk_always_present and always_present_default:
             child.identification = always_present_default
     elif getattr(node, "portal_type", None) == "euphorie.choice":
-        child = model.Choice(title=title)
+        choice = model.SurveyTreeItem.__mapper__.polymorphic_map["choice"].class_
+        child = choice(title=title)
         child.postponed = False
 
         condition = node.get_client_condition()
