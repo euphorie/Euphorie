@@ -754,29 +754,6 @@ class CloneSession(SessionMixin, BrowserView):
             module_mapping[old_module.id] = new_module
             new_module.session = new_session
 
-        for old_module in old_modules:
-            if old_module.parent_id is not None:
-                module_mapping[old_module.id].parent_id = module_mapping[
-                    old_module.parent_id
-                ].id
-
-        choice_mapper = SurveyTreeItem.__mapper__.polymorphic_map.get("choice")
-        if choice_mapper is not None:
-            old_choices = sql_session.query(choice_mapper.class_).filter(
-                SurveyTreeItem.session == old_session
-            )
-            for old_choice in old_choices:
-                new_choice = sql_clone(
-                    old_choice, skip=risk_module_skipped_attributes, session=sql_session
-                )
-                if old_choice.parent_id is not None:
-                    new_choice.parent_id = module_mapping[old_choice.parent_id].id
-                new_choice.session = new_session
-                for old_option in old_choice.options:
-                    new_choice.options.append(
-                        type(old_option)(zodb_path=old_option.zodb_path)
-                    )
-
         old_risks = sql_session.query(Risk).filter(
             SurveyTreeItem.session == old_session
         )
