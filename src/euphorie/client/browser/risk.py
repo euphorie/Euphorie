@@ -37,7 +37,6 @@ from sqlalchemy import and_
 from sqlalchemy import update
 from z3c.saconfig import Session
 from zope.component import getUtility
-from zope.component import queryMultiAdapter
 from zope.deprecation import deprecate
 from zope.event import notify
 from zope.publisher.interfaces import NotFound
@@ -488,13 +487,6 @@ class IdentificationView(RiskBase):
 
     @property
     @memoize
-    def navigation(self):
-        view = queryMultiAdapter((self.context, self.request), name="navigation")
-        # plone.restapi also registers a view named "navigation".
-        return view if hasattr(view, "proceed_to_next") else self
-
-    @property
-    @memoize
     def next_question(self):
         return FindNextQuestion(
             self.context, dbsession=self.session, filter=self.question_filter
@@ -555,11 +547,11 @@ class IdentificationView(RiskBase):
         if self.request.method == "POST":
             reply = self.request.form
             if not self.webhelpers.can_edit_session:
-                return self.navigation.proceed_to_next(reply)
+                return self.proceed_to_next(reply)
             _next = self._get_next(reply)
             # Don't persist anything if the user skipped the question
             if _next == "skip":
-                return self.navigation.proceed_to_next(reply)
+                return self.proceed_to_next(reply)
             old_values = {}
             for prop, default in self.monitored_properties.items():
                 val = getattr(self.context, prop, default)
@@ -601,7 +593,7 @@ class IdentificationView(RiskBase):
             if changed:
                 self.session.touch()
 
-            return self.navigation.proceed_to_next(reply)
+            return self.proceed_to_next(reply)
 
         else:
             self._prepare_risk()
