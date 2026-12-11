@@ -6320,7 +6320,9 @@ msgstr "Notificar quando uma avaliação de risco não foi modificada por ${days
 #. AI-generated
 #: euphorie/client/notifications/notification__ra_not_modified.py:25
 msgid "notification_mail_body__ra_not_modified"
-msgstr "Você não modificou sua avaliação de risco por ${reminder_days} dias. Por favor, lembre-se de manter sua avaliação de risco atualizada.\\nCom este link, você pode acessar a avaliação de risco."
+msgstr ""
+"Você não modificou sua avaliação de risco por ${reminder_days} dias. Por favor, lembre-se de manter sua avaliação de risco atualizada.\n"
+"Com este link, você pode acessar a avaliação de risco."
 
 #. Default: "Reminder: Update of risk assessment (${num} open)"
 #. AI-generated
@@ -6335,7 +6337,17 @@ msgstr "Lembrete: Atualização da avaliação de risco (${num} abertas)"
 #. AI-generated
 #: euphorie/client/notifications/base.py:83
 msgid "notification_mail_text__base"
-msgstr "Olá ${full_name},\\n\\n${main_text}\\n\\n${session_links}\\n\\nAtenciosamente\\nSua Equipe OiRA\\n\\n**Este é um email gerado automaticamente. Se você não quiser receber emails da OiRA, você pode mudar isso [aqui](${preferences_link})**"
+msgstr ""
+"Olá ${full_name},\n"
+"\n"
+"${main_text}\n"
+"\n"
+"${session_links}\n"
+"\n"
+"Atenciosamente\n"
+"Sua Equipe OiRA\n"
+"\n"
+"**Este é um email gerado automaticamente. Se você não quiser receber emails da OiRA, você pode mudar isso [aqui](${preferences_link})**"
 
 #. Default: "Notify on orphaned risk assessments."
 #. AI-generated

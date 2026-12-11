@@ -7571,7 +7571,10 @@ msgid "message_downloaded_understood_thank_you"
 msgstr "We have registered your confirmation. Thank you for your time."
 
 msgid "message_email_invite_user_body"
-msgstr "I hereby invite you to join our organisation on OiRA. Once you’ve accepted your membership, we can collaborate on risk assessments. \\n\\n Please log in or register via the link below and accept your membership. This link will stay valid for 5 days."
+msgstr ""
+"I hereby invite you to join our organisation on OiRA. Once you’ve accepted your membership, we can collaborate on risk assessments.\n"
+"\n"
+"Please log in or register via the link below and accept your membership. This link will stay valid for 5 days."
 
 #. Default: "Please fill out this field."
 #: euphorie/client/browser/webhelpers.py:1307

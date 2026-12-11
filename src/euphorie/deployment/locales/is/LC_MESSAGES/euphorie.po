@@ -1816,7 +1816,16 @@ msgstr "kostir"
 #. AI-generated
 #: euphorie/client/browser/organisation.py:270
 msgid "body_add_user_to_organisation_email"
-msgstr "\\n            Ég býð hér með þér að ganga í samtök okkar á OiRA.\\n            Þegar þú hefur samþykkt aðild þína,\\n            getum við vinnað saman að áhættumati.\\n\\n            Skráðu þig inn eða nýskráðu þig með því að fylgja tenglinum hér að neðan\\n            og samþykktu aðild þína.\\n            Þessi tengill er gildur í ${days_to_keep} daga.\\n\\n            ${link}\\n"
+msgstr ""
+"Ég býð hér með þér að ganga í samtök okkar á OiRA.\n"
+"Þegar þú hefur samþykkt aðild þína,\n"
+"getum við vinnað saman að áhættumati.\n"
+"\n"
+"Skráðu þig inn eða nýskráðu þig með því að fylgja tenglinum hér að neðan\n"
+"og samþykktu aðild þína.\n"
+"Þessi tengill er gildur í ${days_to_keep} daga.\n"
+"\n"
+"${link}"
 
 #. Default: "${Modules} (and potentially sub-modules): containers providing a
 #. logical structure"
@@ -6483,7 +6492,9 @@ msgstr "Láta vita þegar hættumat hefur ekki verið breytt í ${days} daga."
 #. AI-generated
 #: euphorie/client/notifications/notification__ra_not_modified.py:25
 msgid "notification_mail_body__ra_not_modified"
-msgstr "Þú hefur ekki breytt hættumat þínu í ${reminder_days} dögum. Munaðu að halda hættumat þínu uppfærðu.\\nMeð þessum hlekk geturðu farið í hættumat þitt."
+msgstr ""
+"Þú hefur ekki breytt hættumat þínu í ${reminder_days} dögum. Munaðu að halda hættumat þínu uppfærðu.\n"
+"Með þessum hlekk geturðu farið í hættumat þitt."
 
 #. Default: "Reminder: Update of risk assessment (${num} open)"
 #. AI-generated
@@ -6498,7 +6509,17 @@ msgstr "Áminning: Uppfæring hættumats (${num} opinn)"
 #. AI-generated
 #: euphorie/client/notifications/base.py:83
 msgid "notification_mail_text__base"
-msgstr "Halló ${full_name},\\n\\n${main_text}\\n\\n${session_links}\\n\\nMeð kveðju\\nOiRA liðið þitt\\n\\n**Þetta er sjálfkrafa send póstur. Ef þú vilt ekki fá pósta frá OiRA, geturðu breytt því [hér](${preferences_link})**"
+msgstr ""
+"Halló ${full_name},\n"
+"\n"
+"${main_text}\n"
+"\n"
+"${session_links}\n"
+"\n"
+"Með kveðju\n"
+"OiRA liðið þitt\n"
+"\n"
+"**Þetta er sjálfkrafa send póstur. Ef þú vilt ekki fá pósta frá OiRA, geturðu breytt því [hér](${preferences_link})**"
 
 #. Default: "Notify on orphaned risk assessments."
 #. AI-generated

@@ -6321,7 +6321,9 @@ msgstr "Obvesti ob neizmenjani oceni tveganja za ${days} dni."
 #. AI-generated
 #: euphorie/client/notifications/notification__ra_not_modified.py:25
 msgid "notification_mail_body__ra_not_modified"
-msgstr "Niste spremenili vaše ocene tveganja za ${reminder_days} dni. Prosimo, ne pozabite vašo oceno tveganja redno posodabljati.\\nS to povezavo lahko dostopate do ocene tveganja."
+msgstr ""
+"Niste spremenili vaše ocene tveganja za ${reminder_days} dni. Prosimo, ne pozabite vašo oceno tveganja redno posodabljati.\n"
+"S to povezavo lahko dostopate do ocene tveganja."
 
 #. Default: "Reminder: Update of risk assessment (${num} open)"
 #. AI-generated
@@ -6336,7 +6338,17 @@ msgstr "Opomnik: Posodobitev ocene tveganja (${num} odprte)"
 #. AI-generated
 #: euphorie/client/notifications/base.py:83
 msgid "notification_mail_text__base"
-msgstr "Pozdravljen ${full_name},\\n\\n${main_text}\\n\\n${session_links}\\n\\nLep pozdrav\\nVaša OiRA ekipa\\n\\n**To je avtomatično generirano sporočilo. Če ne želite prejemati sporočil od OiRE, lahko to spremenite [tukaj](${preferences_link})**"
+msgstr ""
+"Pozdravljen ${full_name},\n"
+"\n"
+"${main_text}\n"
+"\n"
+"${session_links}\n"
+"\n"
+"Lep pozdrav\n"
+"Vaša OiRA ekipa\n"
+"\n"
+"**To je avtomatično generirano sporočilo. Če ne želite prejemati sporočil od OiRE, lahko to spremenite [tukaj](${preferences_link})**"
 
 #. Default: "Notify on orphaned risk assessments."
 #. AI-generated

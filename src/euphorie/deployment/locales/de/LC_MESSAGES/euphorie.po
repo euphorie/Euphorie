@@ -1751,7 +1751,16 @@ msgstr "Vorteile"
 #. AI-generated
 #: euphorie/client/browser/organisation.py:270
 msgid "body_add_user_to_organisation_email"
-msgstr "\\n            Ich lade Sie hiermit ein, unserer Organisation bei OiRA beizutreten.\\n            Sobald Sie Ihre Mitgliedschaft akzeptiert haben,\\n            können wir bei Risikobewertungen zusammenarbeiten.\\n\\n            Bitte loggen Sie sich ein oder registrieren Sie sich über den untenstehenden Link\\n            und akzeptieren Sie Ihre Mitgliedschaft.\\n            Dieser Link bleibt ${days_to_keep} Tage gültig.\\n\\n            ${link}\\n"
+msgstr ""
+"Ich lade Sie hiermit ein, unserer Organisation bei OiRA beizutreten.\n"
+"Sobald Sie Ihre Mitgliedschaft akzeptiert haben,\n"
+"können wir bei Risikobewertungen zusammenarbeiten.\n"
+"\n"
+"Bitte loggen Sie sich ein oder registrieren Sie sich über den untenstehenden Link\n"
+"und akzeptieren Sie Ihre Mitgliedschaft.\n"
+"Dieser Link bleibt ${days_to_keep} Tage gültig.\n"
+"\n"
+"${link}"
 
 #. Default: "${Modules} (and potentially sub-modules): containers providing a
 #. logical structure"

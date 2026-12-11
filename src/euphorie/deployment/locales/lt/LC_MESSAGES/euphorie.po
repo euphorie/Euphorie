@@ -6317,7 +6317,9 @@ msgstr "Pranešti, kai rizikos vertinimas nebuvo modifikuotas ${days} dienas."
 #. AI-generated
 #: euphorie/client/notifications/notification__ra_not_modified.py:25
 msgid "notification_mail_body__ra_not_modified"
-msgstr "Jūs nekeičiate savo rizikos vertinimo ${reminder_days} dienas. Prašome prisiminti, kad turite nuolat atnaujinti savo rizikos vertinimą.\\n Su šia nuoroda galite pasiekti rizikos vertinimą."
+msgstr ""
+"Jūs nekeičiate savo rizikos vertinimo ${reminder_days} dienas. Prašome prisiminti, kad turite nuolat atnaujinti savo rizikos vertinimą.\n"
+"Su šia nuoroda galite pasiekti rizikos vertinimą."
 
 #. Default: "Reminder: Update of risk assessment (${num} open)"
 #. AI-generated
@@ -6332,7 +6334,17 @@ msgstr "Priminimas: Rizikos vertinimo atnaujinimas (${num} atidaryti)"
 #. AI-generated
 #: euphorie/client/notifications/base.py:83
 msgid "notification_mail_text__base"
-msgstr "Sveiki ${full_name},\\n\\n${main_text}\\n\\n${session_links}\\n\\nPagarbūs linkėjimai\\nJūsų OiRA komanda\\n\\n**Tai yra automatiškai sugeneruotas laiškas. Jei nenorite gauti laiškų iš OiRA, galite tai pakeisti [čia](${preferences_link})**"
+msgstr ""
+"Sveiki ${full_name},\n"
+"\n"
+"${main_text}\n"
+"\n"
+"${session_links}\n"
+"\n"
+"Pagarbūs linkėjimai\n"
+"Jūsų OiRA komanda\n"
+"\n"
+"**Tai yra automatiškai sugeneruotas laiškas. Jei nenorite gauti laiškų iš OiRA, galite tai pakeisti [čia](${preferences_link})**"
 
 #. Default: "Notify on orphaned risk assessments."
 #. AI-generated
