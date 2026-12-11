@@ -2788,11 +2788,6 @@ msgstr "OiRA доклад: \"${title}"
 msgid "header_oira_tool"
 msgstr "Инструментът OiRA"
 
-#. Default: "Options"
-#: euphorie/content/browser/templates/choice_view.pt:44
-msgid "header_options"
-msgstr ""
-
 #. Default: "Menu toggle"
 #: euphorie/client/browser/templates/tooltips.pt:51
 msgid "header_osh_hamburger"
@@ -2854,11 +2849,6 @@ msgstr "Публикуване на OiRA инструмента"
 #: euphorie/client/browser/templates/status_inventory.pt:106
 msgid "header_questions_answered"
 msgstr "Въпроси, на които е отговорено, за модул"
-
-#. Default: "Recommendations"
-#: euphorie/content/browser/templates/option_view.pt:52
-msgid "header_recommendations"
-msgstr ""
 
 #. Default: "Register"
 #: euphorie/client/browser/templates/login.pt:138

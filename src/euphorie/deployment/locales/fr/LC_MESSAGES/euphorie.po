@@ -2839,11 +2839,6 @@ msgstr "Rapport OiRA : \"${title}\""
 msgid "header_oira_tool"
 msgstr "L’outil OiRA"
 
-#. Default: "Options"
-#: euphorie/content/browser/templates/choice_view.pt:44
-msgid "header_options"
-msgstr ""
-
 #. Default: "Menu toggle"
 #: euphorie/client/browser/templates/tooltips.pt:51
 msgid "header_osh_hamburger"
@@ -2905,11 +2900,6 @@ msgstr "Publier l’outil OiRA"
 #: euphorie/client/browser/templates/status_inventory.pt:106
 msgid "header_questions_answered"
 msgstr "Questions ayant reçu une réponse par module"
-
-#. Default: "Recommendations"
-#: euphorie/content/browser/templates/option_view.pt:52
-msgid "header_recommendations"
-msgstr ""
 
 #. Default: "Register"
 #: euphorie/client/browser/templates/login.pt:138

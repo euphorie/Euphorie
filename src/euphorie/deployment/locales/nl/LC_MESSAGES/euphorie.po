@@ -2808,11 +2808,6 @@ msgstr "Plan van aanpak: ${title}"
 msgid "header_oira_tool"
 msgstr "De branche RI&E tools"
 
-#. Default: "Options"
-#: euphorie/content/browser/templates/choice_view.pt:44
-msgid "header_options"
-msgstr ""
-
 #. Default: "Menu toggle"
 #: euphorie/client/browser/templates/tooltips.pt:51
 msgid "header_osh_hamburger"
@@ -2874,11 +2869,6 @@ msgstr "Publiceer de RI&E"
 #: euphorie/client/browser/templates/status_inventory.pt:106
 msgid "header_questions_answered"
 msgstr "Beantwoorde vragen per module"
-
-#. Default: "Recommendations"
-#: euphorie/content/browser/templates/option_view.pt:52
-msgid "header_recommendations"
-msgstr ""
 
 #. Default: "Register"
 #: euphorie/client/browser/templates/login.pt:138

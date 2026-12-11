@@ -1762,16 +1762,6 @@ msgstr ""
 msgid "by_who"
 msgstr ""
 
-#. Default: "Option ${number}"
-#: euphorie/content/browser/templates/choice_view.pt:55
-msgid "choice_option_header"
-msgstr ""
-
-#. Default: "Recommendation ${number}"
-#: euphorie/content/browser/templates/option_view.pt:66
-msgid "choice_recommendation_header"
-msgstr ""
-
 #. Default: "Thank you for using OiRA. Before we go to the report we would kindly like to ask you to give us some feedback via the survey below. This information is meant to improve the tools and the services provided. <strong>This data will not appear in your reports.</strong>"
 #: euphorie/client/browser/templates/report_company.pt:40
 msgid "company_report_intro"
@@ -2727,11 +2717,6 @@ msgstr ""
 msgid "header_oira_tool"
 msgstr ""
 
-#. Default: "Options"
-#: euphorie/content/browser/templates/choice_view.pt:44
-msgid "header_options"
-msgstr ""
-
 #. Default: "Menu toggle"
 #: euphorie/client/browser/templates/tooltips.pt:51
 msgid "header_osh_hamburger"
@@ -2792,11 +2777,6 @@ msgstr ""
 #: euphorie/client/browser/templates/status_info.pt:173
 #: euphorie/client/browser/templates/status_inventory.pt:106
 msgid "header_questions_answered"
-msgstr ""
-
-#. Default: "Recommendations"
-#: euphorie/content/browser/templates/option_view.pt:52
-msgid "header_recommendations"
 msgstr ""
 
 #. Default: "Register"
