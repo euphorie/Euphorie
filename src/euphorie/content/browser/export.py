@@ -428,8 +428,6 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
                 self.exportModule(node, child)
             elif IRisk.providedBy(child):
                 self.exportRisk(node, child)
-            elif getattr(child, "portal_type", None) == "euphorie.choice":
-                self.exportChoice(node, child)
         return node
 
     def exportModule(self, parent, module):
@@ -462,8 +460,6 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
                 self.exportModule(node, child)
             elif IRisk.providedBy(child):
                 self.exportRisk(node, child)
-            elif getattr(child, "portal_type", None) == "euphorie.choice":
-                self.exportChoice(node, child)
         return node
 
     def exportRisk(self, parent, risk):
@@ -574,43 +570,3 @@ class ExportSurvey(AutoExtensibleForm, form.Form):
             training_question.wrong_answer_2
         )
         return node
-
-    def exportChoice(self, parent, choice):
-        """Append a choice element to the export."""
-        node = etree.SubElement(parent, "choice")
-        if getattr(choice, "external_id", None):
-            node.attrib["external-id"] = choice.external_id
-        etree.SubElement(node, "title").text = choice.title
-        node = self._add_string_or_html(node, choice.description, "description")
-        etree.SubElement(
-            node,
-            "allow-multiple-options",
-            attrib={"value": "true" if choice.allow_multiple_options else "false"},
-        )
-        etree.SubElement(node, "condition").text = choice.get_client_condition()
-        for child in choice.values():
-            if getattr(child, "portal_type", None) == "euphorie.option":
-                self.exportOption(node, child)
-
-    def exportOption(self, parent, option):
-        """Append an option element to the export."""
-        node = etree.SubElement(parent, "option")
-        if getattr(option, "external_id", None):
-            node.attrib["external-id"] = option.external_id
-        etree.SubElement(node, "title").text = option.title
-        node = self._add_string_or_html(node, option.description, "description")
-        etree.SubElement(node, "condition-id").text = "/".join(
-            option.getPhysicalPath()[-3:]
-        )
-        for child in option.values():
-            if getattr(child, "portal_type", None) == "euphorie.recommendation":
-                self.exportRecommendation(node, child)
-
-    def exportRecommendation(self, parent, recommendation):
-        """Append a recommendation element to the export."""
-        node = etree.SubElement(parent, "recommendation")
-        if getattr(recommendation, "external_id", None):
-            node.attrib["external-id"] = recommendation.external_id
-        etree.SubElement(node, "title").text = recommendation.title
-        node = self._add_string_or_html(node, recommendation.description, "description")
-        etree.SubElement(node, "text_html").text = recommendation.text
