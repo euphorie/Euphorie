@@ -3773,7 +3773,6 @@ msgid "label_body"
 msgstr ""
 
 #. Default: "Skip"
-#: euphorie/client/browser/templates/choice_identification.pt:86
 #: euphorie/client/browser/templates/risk_identification.pt:133
 msgid "label_button_skip"
 msgstr ""
@@ -3875,11 +3874,6 @@ msgstr ""
 #. Default: "Contact name"
 #: euphorie/content/sector.py:65
 msgid "label_contact_name"
-msgstr ""
-
-#. Default: "Continue"
-#: euphorie/client/browser/templates/choice_identification_feedback.pt:50
-msgid "label_continue"
 msgstr ""
 
 #. Default: "Create action plan"
@@ -4550,7 +4544,6 @@ msgid "label_preview"
 msgstr ""
 
 #. Default: "Previous"
-#: euphorie/client/browser/templates/choice_identification.pt:73
 #: euphorie/client/browser/templates/module_identification.pt:103
 #: euphorie/client/browser/templates/module_identification_custom.pt:60
 msgid "label_previous"
@@ -4764,7 +4757,6 @@ msgid "label_save_and_add_new"
 msgstr ""
 
 #. Default: "Save and continue"
-#: euphorie/client/browser/templates/choice_identification.pt:79
 #: euphorie/client/browser/templates/profile.pt:186
 #: euphorie/client/browser/templates/report.pt:72
 msgid "label_save_and_continue"
