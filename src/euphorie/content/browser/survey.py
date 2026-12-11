@@ -76,7 +76,6 @@ class SurveyBase(BrowserView):
             self._morph(child)
             for child in self.context.values()
             if IRisk.providedBy(child)
-            or getattr(child, "portal_type", None) == "euphorie.choice"
         ]
 
     @property
