@@ -6314,7 +6314,9 @@ msgstr "Notificar cuando una evaluación de riesgo no se modificó durante ${day
 #. AI-generated
 #: euphorie/client/notifications/notification__ra_not_modified.py:25
 msgid "notification_mail_body__ra_not_modified"
-msgstr "No has modificado tu evaluación de riesgo durante ${reminder_days} días. Por favor recuerda mantener tu evaluación de riesgo al día.\\nCon este enlace puedes acceder a la evaluación de riesgo."
+msgstr ""
+"No has modificado tu evaluación de riesgo durante ${reminder_days} días. Por favor recuerda mantener tu evaluación de riesgo al día.\n"
+"Con este enlace puedes acceder a la evaluación de riesgo."
 
 #. Default: "Reminder: Update of risk assessment (${num} open)"
 #. AI-generated
@@ -6329,7 +6331,17 @@ msgstr "Recordatorio: Actualización de evaluación de riesgo (${num} abiertos)"
 #. AI-generated
 #: euphorie/client/notifications/base.py:83
 msgid "notification_mail_text__base"
-msgstr "Hola ${full_name},\\n\\n${main_text}\\n\\n${session_links}\\n\\nSaludos\\nTu equipo de OiRA\\n\\n**Este es un correo generado automáticamente. Si no deseas recibir correos de OiRA, puedes cambiar esto [aquí](${preferences_link})**"
+msgstr ""
+"Hola ${full_name},\n"
+"\n"
+"${main_text}\n"
+"\n"
+"${session_links}\n"
+"\n"
+"Saludos\n"
+"Tu equipo de OiRA\n"
+"\n"
+"**Este es un correo generado automáticamente. Si no deseas recibir correos de OiRA, puedes cambiar esto [aquí](${preferences_link})**"
 
 #. Default: "Notify on orphaned risk assessments."
 #. AI-generated

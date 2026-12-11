@@ -1,0 +1,2 @@
+Fix some AI generated translations.
+@ale-rt

@@ -1989,7 +1989,16 @@ msgstr "beneficii"
 #. AI-generated
 #: euphorie/client/browser/organisation.py:270
 msgid "body_add_user_to_organisation_email"
-msgstr "\\n            Prin prezenta, te invit să te alături organizației noastre pe OiRA. \\n            După ce ai acceptat statutul de membru, \\n            putem colabora la evaluările de risc.\\n\\n            Te rog să te loghezi sau să te înregistrezi prin linkul de mai jos\\n            și să accepți statutul de membru.\\n            Acest link va rămâne valabil ${days_to_keep} zile.\\n\\n            ${link}\\n"
+msgstr ""
+"Prin prezenta, te invit să te alături organizației noastre pe OiRA.\n"
+"După ce ai acceptat statutul de membru,\n"
+"putem colabora la evaluările de risc.\n"
+"\n"
+"Te rog să te loghezi sau să te înregistrezi prin linkul de mai jos\n"
+"și să accepți statutul de membru.\n"
+"Acest link va rămâne valabil ${days_to_keep} zile.\n"
+"\n"
+"${link}"
 
 #. Default: "${Modules} (and potentially sub-modules): containers providing a
 #. logical structure"
@@ -7154,7 +7163,9 @@ msgstr "Notifică atunci când o evaluare a riscului nu a fost modificată de ${
 #. AI-generated
 #: euphorie/client/notifications/notification__ra_not_modified.py:25
 msgid "notification_mail_body__ra_not_modified"
-msgstr "Nu ați modificat evaluarea riscului pentru ${reminder_days} zile. Vă rugăm să vă aduceți aminte să vă actualizați evaluarea riscului.\\nCu acest link puteți accesa evaluarea riscului."
+msgstr ""
+"Nu ați modificat evaluarea riscului pentru ${reminder_days} zile. Vă rugăm să vă aduceți aminte să vă actualizați evaluarea riscului.\n"
+"Cu acest link puteți accesa evaluarea riscului."
 
 #. Default: "Reminder: Update of risk assessment (${num} open)"
 #. AI-generated
@@ -7169,7 +7180,17 @@ msgstr "Memento: Actualizarea evaluării riscurilor (${num} deschise)"
 #. AI-generated
 #: euphorie/client/notifications/base.py:83
 msgid "notification_mail_text__base"
-msgstr "Bună ${full_name},\\n\\n${main_text}\\n\\n${session_links}\\n\\nCu drag\\nEchipa OiRA\\n\\n**Acesta este un mesaj generat automat. Dacă nu doriți să primiți mesaje de la OiRA, puteți schimba acest lucru [aici](${preferences_link})**"
+msgstr ""
+"Bună ${full_name},\n"
+"\n"
+"${main_text}\n"
+"\n"
+"${session_links}\n"
+"\n"
+"Cu drag\n"
+"Echipa OiRA\n"
+"\n"
+"**Acesta este un mesaj generat automat. Dacă nu doriți să primiți mesaje de la OiRA, puteți schimba acest lucru [aici](${preferences_link})**"
 
 #. Default: "Notify on orphaned risk assessments."
 #. AI-generated
