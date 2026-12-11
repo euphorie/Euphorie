@@ -168,7 +168,7 @@ class PanelRequestValidation(ConsultancyBaseView):
             account=self.consultant,
             session=self.context.session,
         )
-        self.context.session.consultancy = consultancy
+        self.sqlsession.add(consultancy)
         event = SessionEvent(
             account_id=self.webhelpers.get_current_account().id,
             session_id=self.context.session.id,
