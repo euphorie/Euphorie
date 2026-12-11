@@ -1,0 +1,2 @@
+DS eTool now loads the inventory report's translated “Part” heading from ``dsetool.policy``.
+Deploy the policy update containing these translations before updating Euphorie.
