@@ -166,10 +166,7 @@ class TreeDataCreator(BrowserView):
                     cls.append(key)
 
             if obj.postponed:
-                if obj.type == "choice":
-                    cls.append("answered")
-                else:
-                    cls.append("postponed")
+                cls.append("postponed")
             else:
                 if isinstance(obj, model.Risk):
                     if obj.identification or obj.scaled_answer:
@@ -178,9 +175,6 @@ class TreeDataCreator(BrowserView):
                         cls.append("risk")
                     if obj.scaled_answer:
                         info["scaled_answer"] = obj.scaled_answer
-                if obj.type == "choice":
-                    if obj.options:
-                        cls.append("answered")
 
             info["class"] = cls and " ".join(cls) or None
             return info
@@ -197,8 +191,6 @@ class TreeDataCreator(BrowserView):
         result["class"] = None
         children = []
         for obj in element.siblings(filter=filter):
-            if not getattr(obj, "is_visible", True):
-                continue
             info = morph(obj)
             if obj.type != "risk" and obj.zodb_path.find("custom-risks") > -1:
                 info["title"] = title_custom_risks
@@ -228,8 +220,6 @@ class TreeDataCreator(BrowserView):
                 me = first(lambda x: x["current"], result["children"])
                 children = []
                 for obj in element.children(filter=filter):
-                    if not getattr(obj, "is_visible", True):
-                        continue
                     info = morph(obj)
                     # XXX: The check for SurveySession is due to Euphorie tests which
                     # don't have a proper canonical ZODB survey object and don't test
@@ -250,15 +240,13 @@ class TreeDataCreator(BrowserView):
                     children.append(info)
                 me["children"] = children
                 types = {c["type"] for c in me["children"]}
-                me["leaf_module"] = "risk" in types or "choice" in types
+                me["leaf_module"] = "risk" in types
 
-        elif element.type in ("risk", "choice"):
+        elif isinstance(element, model.Risk):
             # For a risk we also want to include all siblings of its module parent
             parent = parents.pop()
             siblings = []
             for obj in parent.siblings(model.Module, filter=filter):
-                if not getattr(obj, "is_visible", True):
-                    continue
                 info = morph(obj)
                 if obj.zodb_path.find("custom-risks") > -1:
                     info["title"] = title_custom_risks
@@ -292,8 +280,6 @@ class TreeDataCreator(BrowserView):
                                 info["type"] = "location"
                                 children = []
                                 for child in sibling.children(filter=filter):
-                                    if not getattr(child, "is_visible", True):
-                                        continue
                                     child_info = morph(child)
                                     children.append(child_info)
                                 info["children"] = children
