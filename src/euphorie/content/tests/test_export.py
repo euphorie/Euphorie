@@ -295,7 +295,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
         module = Module()
         module.title = "Office buildings"
         module.description = "<p>Owning property brings risks.</p>"
-        module.recommendation = "It is recommended to lock your windows."
         module.solution_direction = None
         module.optional = False
         root = self.root()
@@ -311,7 +310,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
         module = Module()
         module.title = "Office buildings"
         module.description = "<p>Owning property brings risks.</p>"
-        module.recommendation = "It is recommended to lock your windows."
         module.optional = True
         module.question = "Do you have an office building?"
         module.solution_direction = None
@@ -325,8 +323,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
             "    <title>Office buildings</title>\n"
             "    <description>&lt;p&gt;Owning property brings risks."
             "&lt;/p&gt;</description>\n"
-            "    <recommendation>It is recommended to lock your windows."
-            "</recommendation>\n"
             "    <question>Do you have an office building?</question>\n"
             "  </module>\n"
             "</root>\n",
@@ -336,7 +332,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
         module = Module()
         module.title = "Office buildings"
         module.description = "<p>Owning property brings risks.</p>"
-        module.recommendation = "It is recommended to lock your windows."
         module.optional = False
         module.solution_direction = "<p><br/></p>"
         root = self.root()
@@ -349,8 +344,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
             "    <title>Office buildings</title>\n"
             "    <description>&lt;p&gt;Owning property brings risks."
             "&lt;/p&gt;</description>\n"
-            "    <recommendation>It is recommended to lock your windows."
-            "</recommendation>\n"
             "  </module>\n"
             "</root>\n",
         )
@@ -383,7 +376,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
         module = Module()
         module.title = "Office buildings"
         module.description = "<p>Owning property brings risks.</p>"
-        module.recommendation = "It is recommended to lock your windows."
         module.optional = False
         module.solution_direction = None
         risk = Risk()
@@ -404,8 +396,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
             "    <title>Office buildings</title>\n"
             "    <description>&lt;p&gt;Owning property brings risks."
             "&lt;/p&gt;</description>\n"
-            "    <recommendation>It is recommended to lock your windows."
-            "</recommendation>\n"
             '    <risk type="top5">\n'
             "      <title>Can your windows be locked?</title>\n"
             "      <problem-description>Not all your windows can be "
@@ -422,13 +412,11 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
         module = Module()
         module.title = "Office buildings"
         module.description = "<p>Owning property brings risks.</p>"
-        module.recommendation = "It is recommended to lock your windows."
         module.optional = False
         module.solution_direction = None
         submodule = Module()
         submodule.title = "Parking"
         submodule.description = "<p>All about parking garages.</p>"
-        submodule.recommendation = "It is recommended to park your car in a garage."
         submodule.optional = False
         submodule.solution_direction = None
         module._setOb("1", submodule)
@@ -442,14 +430,10 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
             "    <title>Office buildings</title>\n"
             "    <description>&lt;p&gt;Owning property brings risks."
             "&lt;/p&gt;</description>\n"
-            "    <recommendation>It is recommended to lock your windows."
-            "</recommendation>\n"
             '    <module optional="false">\n'
             "      <title>Parking</title>\n"
             "      <description>&lt;p&gt;All about parking garages."
             "&lt;/p&gt;</description>\n"
-            "      <recommendation>It is recommended to park your "
-            "car in a garage.</recommendation>\n"
             "    </module>\n"
             "  </module>\n"
             "</root>\n",
@@ -584,7 +568,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
         module = Module()
         module.title = "Office buildings"
         module.description = "<p>Owning property brings risks.</p>"
-        module.recommendation = "It is recommended to lock your windows."
         module.optional = False
         module.solution_direction = None
         profile._setOb("1", module)
@@ -604,8 +587,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
             "      <title>Office buildings</title>\n"
             "      <description>&lt;p&gt;Owning property brings "
             "risks.&lt;/p&gt;</description>\n"
-            "      <recommendation>It is recommended to lock your "
-            "windows.</recommendation>\n"
             "    </module>\n"
             "  </profile-question>\n"
             "</root>\n",
@@ -745,7 +726,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
         module = Module()
         module.title = "Office buildings"
         module.description = "<p>Owning property brings risks.</p>"
-        module.recommendation = "It is recommended to lock your windows."
         module.optional = False
         module.solution_direction = None
         survey._setOb("1", module)
@@ -767,8 +747,6 @@ class ExportSurveyTests(EuphorieIntegrationTestCase):
             "      <title>Office buildings</title>\n"
             "      <description>&lt;p&gt;Owning property brings "
             "risks.&lt;/p&gt;</description>\n"
-            "      <recommendation>It is recommended to lock "
-            "your windows.</recommendation>\n"
             "    </module>\n"
             "  </survey>\n"
             "</root>\n",
