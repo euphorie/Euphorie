@@ -165,10 +165,6 @@ msgstr "Si è verificato un errore durante l'invio delle istruzioni per il reimp
 msgid "Answer:"
 msgstr "Risposta:"
 
-#: euphorie/client/browser/webhelpers.py:1384
-msgid "Answered"
-msgstr ""
-
 #: euphorie/client/browser/templates/more_menu.pt:53
 msgid "Archive"
 msgstr "Archivio"
@@ -756,10 +752,6 @@ msgstr "Non è disponibile alcun contenuto di formazione"
 #: euphorie/content/browser/templates/profilequestion_view.pt:33
 msgid "Not provided"
 msgstr "Non provvisto"
-
-#: euphorie/client/browser/webhelpers.py:1383
-msgid "Not yet answered"
-msgstr ""
 
 #: euphorie/deployment/browser/search.py:17
 msgid "OiRA Tool"

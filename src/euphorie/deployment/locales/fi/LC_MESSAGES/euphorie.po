@@ -165,10 +165,6 @@ msgstr ""
 msgid "Answer:"
 msgstr ""
 
-#: euphorie/client/browser/webhelpers.py:1384
-msgid "Answered"
-msgstr ""
-
 #: euphorie/client/browser/templates/more_menu.pt:53
 msgid "Archive"
 msgstr ""
@@ -756,10 +752,6 @@ msgstr ""
 #: euphorie/content/browser/templates/profilequestion_view.pt:33
 msgid "Not provided"
 msgstr "Ei saatavilla"
-
-#: euphorie/client/browser/webhelpers.py:1383
-msgid "Not yet answered"
-msgstr ""
 
 #: euphorie/deployment/browser/search.py:17
 msgid "OiRA Tool"
