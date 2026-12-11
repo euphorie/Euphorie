@@ -1665,7 +1665,6 @@ msgid "button_delete_session"
 msgstr ""
 
 #. Default: "Download"
-#: euphorie/client/browser/templates/report_inventory.pt:33
 #: euphorie/client/browser/templates/report_landing.pt:49
 msgid "button_download"
 msgstr ""
@@ -4644,16 +4643,6 @@ msgstr ""
 msgid "label_report_date"
 msgstr ""
 
-#. Default: "Good practices and guidance"
-#: euphorie/client/browser/templates/report_inventory.pt:47
-msgid "label_report_inventory"
-msgstr ""
-
-#. Default: "Short questionnaire report"
-#: euphorie/client/browser/templates/report_inventory.pt:50
-msgid "label_report_inventory_short"
-msgstr ""
-
 #. Default: "Staff who participated in the risk assessment"
 #: euphorie/client/docx/compiler.py:586
 msgid "label_report_staff"
@@ -5892,7 +5881,6 @@ msgstr ""
 
 #. Default: "When you have finished the assessment to at least ${completion_threshold}% you will be able to create a report."
 #: euphorie/client/browser/templates/report.pt:49
-#: euphorie/client/browser/templates/report_inventory.pt:76
 msgid "report_intro_incomplete"
 msgstr ""
 
