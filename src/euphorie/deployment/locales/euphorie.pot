@@ -574,7 +574,6 @@ msgstr ""
 
 #: euphorie/client/browser/templates/session-browser-sidebar.pt:135
 #: euphorie/client/browser/templates/status_info.pt:72
-#: euphorie/client/browser/templates/status_inventory.pt:83
 msgid "Last saved"
 msgstr ""
 
@@ -2787,7 +2786,6 @@ msgstr ""
 
 #. Default: "Questions answered per module"
 #: euphorie/client/browser/templates/status_info.pt:173
-#: euphorie/client/browser/templates/status_inventory.pt:106
 msgid "header_questions_answered"
 msgstr ""
 
@@ -4090,7 +4088,6 @@ msgstr ""
 
 #. Default: "General information"
 #: euphorie/client/browser/templates/status_info.pt:36
-#: euphorie/client/browser/templates/status_inventory.pt:47
 msgid "label_general_information"
 msgstr ""
 
@@ -4333,7 +4330,6 @@ msgstr ""
 
 #. Default: "by"
 #: euphorie/client/browser/templates/status_info.pt:65
-#: euphorie/client/browser/templates/status_inventory.pt:76
 msgid "label_modified_by"
 msgstr ""
 
@@ -4892,7 +4888,6 @@ msgstr ""
 #. Default: "Started"
 #: euphorie/client/browser/templates/assessments.pt:155
 #: euphorie/client/browser/templates/status_info.pt:53
-#: euphorie/client/browser/templates/status_inventory.pt:64
 msgid "label_started"
 msgstr ""
 
@@ -5075,7 +5070,6 @@ msgstr ""
 
 #. Default: "Used tool"
 #: euphorie/client/browser/templates/status_info.pt:41
-#: euphorie/client/browser/templates/status_inventory.pt:52
 msgid "label_used_tool"
 msgstr ""
 
@@ -6225,7 +6219,6 @@ msgstr ""
 
 #. Default: "Status of &ldquo;${survey_title}&rdquo;"
 #: euphorie/client/browser/templates/status_info.pt:27
-#: euphorie/client/browser/templates/status_inventory.pt:38
 msgid "title_status_of"
 msgstr ""
 
@@ -6254,7 +6247,6 @@ msgstr ""
 
 #. Default: "Status of &ldquo; ${survey_title}&rdquo;"
 #: euphorie/client/browser/templates/status_info.pt:32
-#: euphorie/client/browser/templates/status_inventory.pt:43
 msgid "title_with_vowel_status_of"
 msgstr ""
 
