@@ -6945,11 +6945,6 @@ msgstr "Ναι, ο εναπομένων κίνδυνος είναι αποδεκ
 msgid "Measures:"
 msgstr "Μέτρα:"
 
-#. Default: "Part"
-#: euphorie/client/browser/report.py:306
-msgid "label_part"
-msgstr "Μέρος"
-
 #. Default: "Your answer:"
 #: euphorie/client/browser/templates/report_inventory.pt:62
 msgid "Your answer:"

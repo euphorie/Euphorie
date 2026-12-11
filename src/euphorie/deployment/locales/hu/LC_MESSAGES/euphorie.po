@@ -6976,11 +6976,6 @@ msgstr "Igen, a fentmaradó kockázat elfogadható."
 msgid "Measures:"
 msgstr "Intézkedések:"
 
-#. Default: "Part"
-#: euphorie/client/browser/report.py:306
-msgid "label_part"
-msgstr "Rész"
-
 #. Default: "Your answer:"
 #: euphorie/client/browser/templates/report_inventory.pt:62
 msgid "Your answer:"
