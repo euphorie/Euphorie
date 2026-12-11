@@ -28,23 +28,6 @@ def FindFirstQuestion(dbsession, filter=None):
     return query.order_by(model.SurveyTreeItem.path).first()
 
 
-def check_condition(query, dbsession):
-    """Find first item in query result that has a fulfilled condition
-    (or no condition)"""
-    for candidate in query:
-        if candidate.type != "choice" or not candidate.condition:
-            return candidate
-        choice = type(candidate)
-        if (
-            Session.query(choice.id)
-            .filter(choice.session == dbsession)
-            .filter(choice.options.any(zodb_path=candidate.condition))
-            .first()
-        ):
-            return candidate
-    return None
-
-
 def FindNextQuestion(after, dbsession, filter=None):
     query = (
         Session.query(model.SurveyTreeItem)
@@ -58,7 +41,7 @@ def FindNextQuestion(after, dbsession, filter=None):
     else:
         filter = sql.and_(model.RISK_OR_MODULE_WITH_DESCRIPTION_FILTER, filter)
     query = query.filter(filter)
-    return check_condition(query.order_by(model.SurveyTreeItem.path), dbsession)
+    return query.order_by(model.SurveyTreeItem.path).first()
 
 
 def FindPreviousQuestion(after, dbsession, filter=None):
@@ -74,7 +57,7 @@ def FindPreviousQuestion(after, dbsession, filter=None):
     else:
         filter = sql.and_(model.RISK_OR_MODULE_WITH_DESCRIPTION_FILTER, filter)
     query = query.filter(filter)
-    return check_condition(query.order_by(model.SurveyTreeItem.path.desc()), dbsession)
+    return query.order_by(model.SurveyTreeItem.path.desc()).first()
 
 
 def first(func, iter):
