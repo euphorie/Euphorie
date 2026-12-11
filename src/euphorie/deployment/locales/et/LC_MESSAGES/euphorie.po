@@ -6605,16 +6605,6 @@ msgstr ""
 msgid "yes"
 msgstr ""
 
-#. Default: "Measures:"
-#: euphorie/client/browser/templates/report_inventory.pt:64
-msgid "Measures:"
-msgstr "Meetmed:"
-
-#. Default: "Your answer:"
-#: euphorie/client/browser/templates/report_inventory.pt:62
-msgid "Your answer:"
-msgstr "Teie vastus:"
-
 #~ msgid "Share this OiRA-Tool"
 #~ msgstr "Jagage seda OiRA vahendit"
 

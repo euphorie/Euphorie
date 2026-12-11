@@ -6949,16 +6949,6 @@ msgstr "Ano"
 msgid "yes_acceptable"
 msgstr "Ano, zbývající riziko je přijatelné."
 
-#. Default: "Measures:"
-#: euphorie/client/browser/templates/report_inventory.pt:64
-msgid "Measures:"
-msgstr "Opatření:"
-
-#. Default: "Your answer:"
-#: euphorie/client/browser/templates/report_inventory.pt:62
-msgid "Your answer:"
-msgstr "Vaše odpověď:"
-
 #~ msgid "A folder for all documentation for a specific language."
 #~ msgstr "Složka pro veškerou dokumentaci pro konkrétní jazyk."
 

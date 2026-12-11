@@ -7111,13 +7111,3 @@ msgstr "Nepamirškite, kad pašalinę savo paskyrą taip pat pašalinate ir visu
 #: euphorie/content/browser/templates/risk_view.pt:89
 msgid "yes"
 msgstr "Taip"
-
-#. Default: "Measures:"
-#: euphorie/client/browser/templates/report_inventory.pt:64
-msgid "Measures:"
-msgstr "Priemonės:"
-
-#. Default: "Your answer:"
-#: euphorie/client/browser/templates/report_inventory.pt:62
-msgid "Your answer:"
-msgstr "Jūsų atsakymas:"

@@ -6971,16 +6971,6 @@ msgstr "Igen"
 msgid "yes_acceptable"
 msgstr "Igen, a fentmaradó kockázat elfogadható."
 
-#. Default: "Measures:"
-#: euphorie/client/browser/templates/report_inventory.pt:64
-msgid "Measures:"
-msgstr "Intézkedések:"
-
-#. Default: "Your answer:"
-#: euphorie/client/browser/templates/report_inventory.pt:62
-msgid "Your answer:"
-msgstr "Az Ön válasza:"
-
 #~ msgid "A folder for all documentation for a specific language."
 #~ msgstr "Egy adott nyelv összes dokumentációjának mappája."
 

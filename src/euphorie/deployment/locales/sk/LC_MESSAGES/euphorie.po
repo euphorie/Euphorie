@@ -6908,16 +6908,6 @@ msgstr "Áno"
 msgid "yes_acceptable"
 msgstr "Áno, zvyšné riziko je prijateľné"
 
-#. Default: "Measures:"
-#: euphorie/client/browser/templates/report_inventory.pt:64
-msgid "Measures:"
-msgstr "Opatrenia:"
-
-#. Default: "Your answer:"
-#: euphorie/client/browser/templates/report_inventory.pt:62
-msgid "Your answer:"
-msgstr "Vaša odpoveď:"
-
 #~ msgid "${view/description_probability}"
 #~ msgstr "${view/description_probability}"
 
