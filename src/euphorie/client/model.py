@@ -126,6 +126,10 @@ class SurveyTreeItem(BaseObject):
     sorting to produce a sorted tree.
     """
 
+    # Custom tree items can expose the values that require a session rebuild
+    # when they change, for example by overriding this with a property.
+    survey_state = None
+
     __tablename__ = "tree"
     __table_args__ = (
         schema.UniqueConstraint("session_id", "path"),
