@@ -542,9 +542,9 @@ class TestWebhelpers(EuphorieIntegrationTestCase):
         )
         model.Session.add(survey_session)
 
-        traversed_session = self.portal.client.nl.ict[
-            "software-development"
-        ].restrictedTraverse("++session++1")
+        survey = self.portal.client.nl.ict["software-development"]
+        survey.enable_email_reminder = True
+        traversed_session = survey.restrictedTraverse("++session++1")
 
         # Tests
 
@@ -567,12 +567,15 @@ class TestWebhelpers(EuphorieIntegrationTestCase):
                         self.assertEqual(nav_tree[2]["id"], "step-4")
                         self.assertEqual(nav_tree[3]["id"], "step-5")
                         self.assertEqual(nav_tree[4]["id"], "status")
+                        self.assertEqual(nav_tree[5]["id"], "reminder")
+                        self.assertEqual(nav_tree[5]["name"], "reminder")
 
                         self.assertTrue("@@start" in nav_tree[0]["href"])
                         self.assertTrue("@@identification" in nav_tree[1]["href"])
                         self.assertTrue("@@actionplan" in nav_tree[2]["href"])
                         self.assertTrue("@@report" in nav_tree[3]["href"])
                         self.assertTrue("@@status" in nav_tree[4]["href"])
+                        self.assertIn("@@email-reminder", nav_tree[5]["href"])
 
                         self.assertEqual(nav_tree[0]["active"], True)
                         self.assertEqual(nav_tree[1]["active"], False)
