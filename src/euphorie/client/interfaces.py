@@ -15,6 +15,16 @@ class IClientSkinLayer(IDefaultBrowserLayer, INuPloneFormLayer):
     """Zope skin layer for the online client."""
 
 
+class ISurveyTreeItemFactory(Interface):
+    """Adapt a survey node to create its SQL tree item."""
+
+    def __call__(title):
+        """Return a new SurveyTreeItem with the supplied title.
+
+        AddToTree sets the path and profile index and attaches it to its parent.
+        """
+
+
 class ICustomRisksModifiedEvent(Interface):
     """Custom risks were modified."""
 

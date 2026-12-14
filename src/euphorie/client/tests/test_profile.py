@@ -1,5 +1,6 @@
 from euphorie.client import model
 from euphorie.client.browser.session import Profile
+from euphorie.client.interfaces import ISurveyTreeItemFactory
 from euphorie.client.profile import AddToTree
 from euphorie.client.profile import BuildSurveyTree
 from euphorie.client.profile import extractProfile
@@ -9,7 +10,9 @@ from euphorie.testing import EuphorieIntegrationTestCase
 from plone import api
 from unittest import mock
 from z3c.saconfig import Session
+from zope.component import getSiteManager
 from zope.interface import alsoProvides
+from zope.interface import Interface
 
 
 def createContainer(id, profile=False):
@@ -88,6 +91,32 @@ class AddToTreeTests(EuphorieIntegrationTestCase):
     def testAddNonInterestingNode(self):
         AddToTree(self.root, None, title="title")
         self.assertEqual(list(self.root.children()), [])
+
+    def testAddCustomNode(self):
+        class ICustomNode(Interface):
+            """A survey node provided by an add-on."""
+
+        class CustomNode:
+            id = "13"
+            title = "Custom"
+
+        node = CustomNode()
+        alsoProvides(node, ICustomNode)
+
+        def adapter(context):
+            return lambda title: model.Module(title=title, module_id=context.id)
+
+        registry = getSiteManager()
+        registration = (adapter, (ICustomNode,), ISurveyTreeItemFactory)
+        registry.registerAdapter(*registration)
+        self.addCleanup(registry.unregisterAdapter, *registration)
+
+        self.root.profile_index = 2
+        child = AddToTree(self.root, node, ["1"], title="Override")
+        self.assertEqual(list(self.root.children()), [child])
+        self.assertEqual(child.title, "Override")
+        self.assertEqual(child.zodb_path, "1/13")
+        self.assertEqual(child.profile_index, 2)
 
     def testAddRisk(self):
         question = createRisk("13")
