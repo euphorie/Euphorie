@@ -27,6 +27,19 @@ class SurveySessionTests(EuphorieIntegrationTestCase):
         survey = createSurvey()[-1]
         self.assertTrue(model.ISurveySession.providedBy(survey))
 
+    def test_copy_session_data_notifies_subscribers(self):
+        session, original = createSurvey()
+        rebuilt = model.SurveySession(
+            title="Rebuilt", zodb_path=original.zodb_path, account=original.account
+        )
+        session.add(rebuilt)
+        session.flush()
+        with mock.patch.object(model, "getSite"), mock.patch.object(
+            model, "copied"
+        ) as copied:
+            rebuilt.copySessionData(original)
+        copied.assert_called_once_with(rebuilt, original)
+
     def test_is_archived(self):
         """Verify that a session is archived when the archived attribute is set
         and it is in the past."""

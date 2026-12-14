@@ -40,6 +40,7 @@ from zope.component.hooks import getSite
 from zope.deprecation import deprecate
 from zope.interface import implementer
 from zope.interface import Interface
+from zope.lifecycleevent import copied
 from zope.sqlalchemy import datamanager
 
 import Acquisition
@@ -1114,6 +1115,8 @@ class SurveySession(BaseObject):
         session.query(Company).filter(Company.session == other).update(
             {"session_id": self.id}, synchronize_session=False
         )
+
+        copied(self, other)
 
     @classmethod
     def get_account_filter(cls, account=None):

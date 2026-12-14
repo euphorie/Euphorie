@@ -1,4 +1,5 @@
 Allow add-ons to create survey tree items for custom content types by
 registering an adapter for ``ISurveyTreeItemFactory``. Detect changes to these items
-when a survey is republished.
+when a survey is republished. Notify subscribers with an ``ObjectCopiedEvent``
+so add-ons can transfer answers to the rebuilt session.
 @ale-rt
