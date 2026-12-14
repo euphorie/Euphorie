@@ -1,3 +1,4 @@
 Allow add-ons to create survey tree items for custom content types by
-registering an adapter for ``ISurveyTreeItemFactory``.
+registering an adapter for ``ISurveyTreeItemFactory``. Detect changes to these items
+when a survey is republished.
 @ale-rt

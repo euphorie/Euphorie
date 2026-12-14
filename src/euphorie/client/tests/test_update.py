@@ -2,6 +2,8 @@ from euphorie.client import model
 from euphorie.client import update
 from euphorie.testing import EuphorieFunctionalTestCase
 from plone.dexterity.utils import createContentInContainer
+from types import SimpleNamespace
+from unittest.mock import patch
 from z3c.saconfig import Session
 
 
@@ -119,6 +121,28 @@ class GetSessionTreeTests(TreeTests):
 
 
 class TreeChangesTests(TreeTests):
+    def test_custom_tree_item(self):
+        session = self.createSurveySession()
+        custom = SimpleNamespace(
+            portal_type="custom.question",
+            title="Question",
+            getPhysicalPath=lambda: ("survey", "1"),
+        )
+        item = model.Module(title="Question", module_id="1", zodb_path="1")
+        session.addChild(item)
+        survey = SimpleNamespace(
+            values=lambda: [custom], getPhysicalPath=lambda: ("survey",)
+        )
+        with patch.object(update, "queryAdapter") as lookup:
+            factory = lookup.return_value
+            factory.return_value = model.Module(title="Question", module_id="1")
+            self.assertEqual(update.treeChanges(session, survey), set())
+            factory.assert_called_once_with("Question")
+            factory.return_value.survey_state = "changed"
+            self.assertEqual(
+                update.treeChanges(session, survey), {("1", "module", "modified")}
+            )
+
     def test_nothing_changes(self):
         session = self.createSurveySession()
         session_module = model.Module(

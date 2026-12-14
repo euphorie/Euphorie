@@ -1,14 +1,16 @@
 from euphorie.client import model
+from euphorie.client.interfaces import ISurveyTreeItemFactory
 from euphorie.client.profile import always_present_default
 from euphorie.client.utils import HasText
 from euphorie.content.interfaces import IQuestionContainer
 from z3c.saconfig import Session
+from zope.component import queryAdapter
 
 import collections
 
 
 def getSurveyTree(survey, profile=None):
-    """Return a list of all modules, profile questions and risks in a survey.
+    """Return a list of all supported tree items in a survey.
 
     Each entry is represented by a dict with a `zodb_path` and `type`
     key.
@@ -24,6 +26,17 @@ def getSurveyTree(survey, profile=None):
             "euphorie.module",
             "euphorie.risk",
         ]:
+            factory = queryAdapter(node, ISurveyTreeItemFactory)
+            if factory is None:
+                continue
+            item = factory(node.title[:500] if node.title else node.title)
+            nodes.append(
+                {
+                    "zodb_path": "/".join(node.getPhysicalPath()[base_length:]),
+                    "type": item.type,
+                    "survey_state": item.survey_state,
+                }
+            )
             continue
         # Note that in profile.AddToTree, we pretend that an optional module
         # always has a description. This logic needs to be replicated here.
@@ -63,6 +76,7 @@ class Node:
         self.zodb_path = item.zodb_path
         self.path = item.path
         self.type = item.type
+        self.survey_state = item.survey_state
         self.skip_children = item.skip_children
         self.has_description = item.has_description
         self.identification = item.type == "risk" and item.identification or None
@@ -92,11 +106,10 @@ def getSessionTree(session):
 
 
 def treeChanges(session, survey, profile=None):
-    """Determine a list of changes in a survey for an existing session.
+    """Return a set of changes between a session and the current survey.
 
-    The list of changes is returned as a list of tuples listing the ZODB
-    path, the object type (one of `profile`, `module` or `risk`) and the
-    change type (one of `add`, `remove` or 'modified').
+    Each tuple contains the ZODB path, the item type and the change
+    (``add``, ``remove`` or ``modified``).
     """
     surveytree = getSurveyTree(survey, profile)
     sestree = set(getSessionTree(session))
@@ -106,6 +119,11 @@ def treeChanges(session, survey, profile=None):
         if nodes:
             for node in nodes:
                 sestree.remove(node)
+
+            if "survey_state" in entry and nodes[0].type == entry["type"]:
+                if any(node.survey_state != entry["survey_state"] for node in nodes):
+                    results.add((entry["zodb_path"], entry["type"], "modified"))
+                continue
 
             if nodes[0].type == entry["type"] == "module":
                 if entry["optional"] is False and nodes[0].skip_children is True:
