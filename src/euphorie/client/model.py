@@ -40,6 +40,7 @@ from zope.component.hooks import getSite
 from zope.deprecation import deprecate
 from zope.interface import implementer
 from zope.interface import Interface
+from zope.lifecycleevent import copied
 from zope.sqlalchemy import datamanager
 
 import Acquisition
@@ -1092,28 +1093,6 @@ class SurveySession(BaseObject):
         }
         session.execute(text(statement))
 
-        if "choice" in SurveyTreeItem.__mapper__.polymorphic_map:
-            # Copy over answered options for choice items
-            statement = """\
-            INSERT INTO option (choice_id, zodb_path)
-                SELECT choice.id, old_option.zodb_path
-                FROM tree AS old_tree,
-                     choice AS old_choice,
-                     option AS old_option,
-                     tree,
-                     choice
-                WHERE tree.session_id = %(new_sessionid)d AND
-                      tree.id = choice.id AND
-                      tree.zodb_path = old_tree.zodb_path AND
-                      old_tree.session_id = %(old_sessionid)d AND
-                      old_tree.id = old_choice.id AND
-                      old_option.choice_id = old_choice.id;
-                    """ % {
-                "old_sessionid": other.id,
-                "new_sessionid": self.id,
-            }
-            session.execute(text(statement))
-
         # Copy over previous session metadata. Specifically, we don't want to
         # create a new modification timestamp, just because the underlying
         # survey was updated.
@@ -1136,6 +1115,8 @@ class SurveySession(BaseObject):
         session.query(Company).filter(Company.session == other).update(
             {"session_id": self.id}, synchronize_session=False
         )
+
+        copied(self, other)
 
     @classmethod
     def get_account_filter(cls, account=None):
