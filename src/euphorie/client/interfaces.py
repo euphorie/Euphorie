@@ -25,6 +25,13 @@ class ISurveyTreeItemFactory(Interface):
         """
 
 
+class ICompletionCounter(Interface):
+    """A named utility that counts additional questions in an assessment."""
+
+    def __call__(module_ids):
+        """Return (total, answered) for questions in the non-skipped modules."""
+
+
 class ICustomRisksModifiedEvent(Interface):
     """Custom risks were modified."""
 
