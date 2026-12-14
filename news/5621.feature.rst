@@ -1,0 +1,3 @@
+Allow add-ons to create survey tree items for custom content types by
+registering an adapter for ``ISurveyTreeItemFactory``.
+@ale-rt
