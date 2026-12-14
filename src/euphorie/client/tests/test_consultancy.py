@@ -112,6 +112,8 @@ class TestSessionValidation(EuphorieIntegrationTestCase):
                 view.request.method = "POST"
                 view.request.form = {"consultant": self.consultant.id}
                 view()
+                self.session.flush()
+                self.session.expire(self.traversed_session.session, ["consultancy"])
                 self.assertEqual(
                     self.traversed_session.session.consultancy.account,
                     self.consultant,

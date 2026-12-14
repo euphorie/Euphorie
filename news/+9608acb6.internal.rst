@@ -1,0 +1,2 @@
+The pyupgrade linter now requires Python 3.11.
+@ale-rt

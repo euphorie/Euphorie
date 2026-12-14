@@ -1185,7 +1185,7 @@ class WebHelpers(BrowserView):
 
     def as_md(self, text):
         """Return a text with Carriage Returns formatted as a Markdown."""
-        return "\r\n".join([x for x in text.split("\r")])
+        return text.replace("\r", "\r\n")
 
     def show_logo(self):
         """In plain Euphorie, the logo is always shown."""
