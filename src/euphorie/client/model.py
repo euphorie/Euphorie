@@ -18,6 +18,7 @@ from euphorie.client.client import IClient
 from euphorie.client.config import LOCKING_ACTIONS
 from euphorie.client.config import LOCKING_SET_ACTIONS
 from euphorie.client.enum import Enum
+from euphorie.client.interfaces import ICompletionCounter
 from euphorie.content.protect import safeSQLWrite
 from OFS.interfaces import IApplication
 from plone import api
@@ -36,6 +37,7 @@ from sqlalchemy.event import listen
 from sqlalchemy.orm.decl_base import _declarative_constructor
 from sqlalchemy.sql import functions
 from z3c.saconfig import Session
+from zope.component import getUtilitiesFor
 from zope.component.hooks import getSite
 from zope.deprecation import deprecate
 from zope.interface import implementer
@@ -1308,20 +1310,19 @@ class SurveySession(BaseObject):
         if not good_module_ids:
             return 0
 
-        total_risks_query = Session.query(Risk).filter(
-            Risk.parent_id.in_(good_module_ids)
+        total, answered = (
+            Session.query(func.count(Risk.id), func.count(Risk.identification))
+            .filter(Risk.parent_id.in_(good_module_ids))
+            .one()
         )
-        total = total_risks_query.count()
+        for _, counter in getUtilitiesFor(ICompletionCounter):
+            extra_total, extra_answered = counter(good_module_ids)
+            total += extra_total
+            answered += extra_answered
 
         if not total:
             return 0
-
-        answered = float(
-            total_risks_query.filter(Risk.identification != None).count()  # noqa: E711
-        )
-
-        completion_percentage = int(round(answered / total * 100.0))
-        return completion_percentage
+        return int(round(answered / total * 100.0))
 
 
 Account.sessions = orm.relationship(

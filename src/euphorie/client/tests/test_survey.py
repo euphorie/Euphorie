@@ -1,6 +1,8 @@
 from euphorie.client import model
+from euphorie.client.interfaces import ICompletionCounter
 from euphorie.testing import EuphorieIntegrationTestCase
 from z3c.saconfig import Session
+from zope.component import getSiteManager
 
 
 class completion_percentage_tests(EuphorieIntegrationTestCase):
@@ -17,6 +19,26 @@ class completion_percentage_tests(EuphorieIntegrationTestCase):
 
     def test_no_risks(self):
         self.assertEqual(self.survey.completion_percentage, 0)
+
+    def test_additional_questions(self):
+        module = self.survey.addChild(
+            model.Module(title="Module", module_id="1", zodb_path="1")
+        )
+        self.survey.addChild(
+            model.Module(
+                title="Skipped", module_id="2", zodb_path="2", skip_children=True
+            )
+        )
+
+        def counter(module_ids):
+            self.assertEqual(module_ids, {module.id})
+            return 3, 2
+
+        registry = getSiteManager()
+        registration = (counter, ICompletionCounter, "custom")
+        registry.registerUtility(*registration)
+        self.addCleanup(registry.unregisterUtility, *registration)
+        self.assertEqual(self.survey.completion_percentage, 67)
 
     def test_half_complete(self):
         self.mod1 = self.survey.addChild(
