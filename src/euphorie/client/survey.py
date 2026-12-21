@@ -294,28 +294,23 @@ class _StatusHelper:
 
         filtered_module_paths = nodes(tuple(module_res))
 
-        child_node = orm.aliased(model.Risk)
+        risk = orm.aliased(model.Risk, flat=True)
         risks = (
-            sql_session.query(model.Module, model.Risk)
-            .filter(
-                sql.and_(
-                    model.Module.session_id == session_id,
-                    model.Module.path.in_(filtered_module_paths),
-                    sql.and_(
-                        child_node.session_id == model.Module.session_id,
-                        child_node.depth > model.Module.depth,
-                        child_node.path.like(model.Module.path + "%"),
-                    ),
-                )
-            )
+            sql_session.query(model.Module, risk)
+            .select_from(model.Module)
             .join(
-                model.Risk,
+                risk,
                 sql.and_(
-                    model.Risk.path.startswith(model.Module.path),
-                    model.Risk.session_id == session_id,
+                    risk.session_id == model.Module.session_id,
+                    risk.depth > model.Module.depth,
+                    risk.path.startswith(model.Module.path),
                 ),
             )
-            .order_by(model.Risk.path)
+            .filter(
+                model.Module.session_id == session_id,
+                model.Module.path.in_(filtered_module_paths),
+            )
+            .order_by(risk.path)
         )
 
         def _module_path(path):

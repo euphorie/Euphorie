@@ -1,0 +1,3 @@
+Fix TNO action plan navigation and risk selection with SQLAlchemy 2.1.
+Use an explicit risk alias when loading survey status information.
+@ale-rt
