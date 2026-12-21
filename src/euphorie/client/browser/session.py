@@ -52,21 +52,21 @@ import json
 import re
 
 
+def _column_values(obj, skip):
+    return {
+        attr.key: getattr(obj, attr.key)
+        for attr in inspect(obj).mapper.column_attrs
+        if attr.key not in skip
+    }
+
+
 def sql_clone(obj, skip=None, session=None):
     """Clone a sql object avoiding the properties in the skip parameter.
 
     The skip parameter is optional but you probably want to always pass
     the primary key
     """
-    skip = set(skip or [])
-    mapper = inspect(obj).mapper
-
-    params = {
-        attr.key: getattr(obj, attr.key)
-        for attr in mapper.column_attrs
-        if attr.key not in skip
-    }
-
+    params = _column_values(obj, set(skip or []))
     clone = obj.__class__(**params)
     if session:
         session.add(clone)
@@ -338,21 +338,10 @@ class Profile(SessionMixin, AutoExtensibleForm, EditForm):
 
     def rebuild_session(self, survey, profile):
         survey_session = self.session
-        params = {}
-        # Some values might not be present, depending on the type of survey session
-        _marker = object()
-        for column in survey_session.__table__.columns:
-            if column.key not in (
-                "id",
-                "account_id",
-                "title",
-                "created",
-                "modified",
-                "zodb_path",
-            ):
-                value = getattr(survey_session, column.key, _marker)
-                if value is not _marker:
-                    params[column.key] = value
+        params = _column_values(
+            survey_session,
+            skip={"id", "account_id", "title", "created", "modified", "zodb_path"},
+        )
 
         survey_view = api.content.get_view("index_html", survey, self.request)
         new_session = survey_view.create_survey_session(

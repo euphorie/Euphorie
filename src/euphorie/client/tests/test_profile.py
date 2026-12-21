@@ -526,11 +526,17 @@ class Profile_setupSession_Tests(TreeTests):
                 BuildSurveyTree(survey, {"1": ["London"]}, session)
                 view.request.form["1"] = ["London", "Paris"]
                 # this will run an SQL statement incompatible with sqlite
-                with mock.patch(
-                    "euphorie.client.model.SurveySession.copySessionData",
-                    return_value=None,
+                session.report_comment = "Keep this comment"
+                with (
+                    mock.patch(
+                        "euphorie.client.model.SurveySession.copySessionData",
+                        return_value=None,
+                    ),
+                    # Single-table subclasses can have no local table.
+                    mock.patch.object(session, "__table__", None),
                 ):
                     new_session = view.setupSession()
+                self.assertEqual(new_session.report_comment, "Keep this comment")
                 view = self.makeView(survey, new_session)
                 self.assertTrue(view.session is not session)
                 self.assertEqual(view.session.hasTree(), False)
