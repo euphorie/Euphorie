@@ -1,7 +1,7 @@
 from setuptools import find_packages
 from setuptools import setup
 
-version = "21.1.2"
+version = "21.1.3.dev0"
 
 setup(
     name="Euphorie",
