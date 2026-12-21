@@ -1883,20 +1883,20 @@ RISK_PRESENT_FILTER = sql.and_(
 
 
 def _RISK_PRESENT_FILTER_TOP5_TNO_FILTER_factory():
-    Risk_ = orm.aliased(Risk)
+    risk = Risk.__table__
     return sql.and_(
         SurveyTreeItem.type == "risk",
         sql.exists(
-            sql.select(Risk_.sql_risk_id).where(
+            sql.select(risk.c.id).where(
                 sql.and_(
-                    Risk_.sql_risk_id == SurveyTreeItem.id,
+                    risk.c.id == SurveyTreeItem.id,
                     sql.or_(
-                        Risk_.identification == "no",
+                        risk.c.identification == "no",
                         sql.and_(
-                            Risk_.risk_type == "top5",
+                            risk.c.risk_type == "top5",
                             sql.or_(
-                                sql.not_(Risk_.identification.in_(["n/a", "yes"])),
-                                Risk_.identification == None,  # noqa: E711
+                                sql.not_(risk.c.identification.in_(["n/a", "yes"])),
+                                risk.c.identification == None,  # noqa: E711
                             ),
                         ),
                     ),

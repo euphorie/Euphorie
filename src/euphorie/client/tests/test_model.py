@@ -185,6 +185,24 @@ class RiskPresentFilterTests(EuphorieIntegrationTestCase):
             model.RISK_PRESENT_FILTER
         )
 
+    def test_tno_action_plan_risks(self):
+        self.createData()
+        top5 = self.mod1.addChild(
+            model.Risk(title="Top 5", risk_id="2", zodb_path="1/2", risk_type="top5")
+        )
+        self.mod1.addChild(
+            model.Risk(
+                title="Absent", risk_id="3", zodb_path="1/3", identification="yes"
+            )
+        )
+        risk_filter = model.RISK_PRESENT_FILTER_TOP5_TNO_FILTER
+        risks = self.session.query(model.SurveyTreeItem).filter(risk_filter)
+        self.assertCountEqual(risks.all(), [self.q1, top5])
+        modules = self.mod1.siblings(
+            model.Module, filter=model.MODULE_WITH_RISK_TOP5_TNO_FILTER | risk_filter
+        )
+        self.assertEqual(modules.all(), [self.mod1])
+
     def testValidRisk(self):
         self.createData()
         self.assertEqual(self.query().count(), 1)
