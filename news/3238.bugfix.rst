@@ -1,3 +1,0 @@
-Use the ``reminder`` CSS class for the Email reminder navigation link
-instead of sharing the ``involve`` class with the Involve link.
-@reinhardt, @ale-rt

@@ -8,6 +8,45 @@ Changelog
 
 .. towncrier release notes start
 
+21.1.2 (2026-12-21)
+-------------------
+
+New features:
+
+
+- Allow add-ons to create survey tree items for custom content types by
+  registering an adapter for ``ISurveyTreeItemFactory``. Detect changes to these items
+  when a survey is republished. Notify subscribers with an ``ObjectCopiedEvent``
+  so add-ons can transfer answers to the rebuilt session.
+  Allow add-ons to include custom questions in the completion percentage
+  by registering an ``ICompletionCounter`` utility.
+  @ale-rt (`Issue #5621 <https://github.com/syslabcom/scrum/issues/5621>`_)
+
+
+Bug fixes:
+
+
+- Use the ``reminder`` CSS class for the Email reminder navigation link
+  instead of sharing the ``involve`` class with the Involve link.
+  @reinhardt, @ale-rt (`Issue #3238 <https://github.com/syslabcom/scrum/issues/3238>`_)
+- Fix some AI generated translations.
+  @ale-rt (`Issue #5618 <https://github.com/syslabcom/scrum/issues/5618>`_)
+- Save the assigned consultant when validation is requested so the consultant
+  can validate the risk assessment and the requester can see that it is under review.
+  @ale-rt (`Issue #5623 <https://github.com/syslabcom/scrum/issues/5623>`_)
+- Fix TNO action plan navigation and risk selection with SQLAlchemy 2.1.
+  Use an explicit risk alias when loading survey status information.
+  @ale-rt (`Issue #5653 <https://github.com/syslabcom/scrum/issues/5653>`_)
+- Preserve mapped session fields when rebuilding a profile for a survey session subclass without its own SQLAlchemy table.
+
+
+Internal:
+
+
+- The pyupgrade linter now requires Python 3.11.
+  @ale-rt
+
+
 21.1.1 (2026-12-01)
 -------------------
 

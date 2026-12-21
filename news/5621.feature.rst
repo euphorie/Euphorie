@@ -1,7 +1,0 @@
-Allow add-ons to create survey tree items for custom content types by
-registering an adapter for ``ISurveyTreeItemFactory``. Detect changes to these items
-when a survey is republished. Notify subscribers with an ``ObjectCopiedEvent``
-so add-ons can transfer answers to the rebuilt session.
-Allow add-ons to include custom questions in the completion percentage
-by registering an ``ICompletionCounter`` utility.
-@ale-rt
